@@ -1793,6 +1793,9 @@
         triggerText: pair.hasCandleRejection ? pair.candleTrigger : `Manual Lock (${cont.label})`,
         lockedAt: Date.now()
       };
+      alertedLocks.delete(`${pair.symbol}_CALL`);
+      alertedLocks.delete(`${pair.symbol}_PUT`);
+      alertedLocks.add(`${pair.symbol}_${side}`);
       showToast(`${pair.symbol} locked as ${side} signal — will not flip!`, true);
       updateAllViews();
       if (modalSymbol === pair.symbol) {
@@ -1804,6 +1807,8 @@
     function manualUnlockCurrentPair(pair) {
       pair.lockedSignal = null;
       pair.manualUnlock = true;
+      alertedLocks.delete(`${pair.symbol}_CALL`);
+      alertedLocks.delete(`${pair.symbol}_PUT`);
       showToast(`${pair.symbol} unlocked.`);
       updateAllViews();
       if (modalSymbol === pair.symbol) {
@@ -2315,7 +2320,7 @@
 
       populateScanModal(symbol);
       document.getElementById('scanModal').classList.add('open');
-      setTimeout(() => scheduleCanvasDraw(pair), 40);
+      requestAnimationFrame(() => scheduleCanvasDraw(pair));
       triggerScannerAnimation(pair);
 
       if (dataMode === 'LIVE_API' && apiKey) {
