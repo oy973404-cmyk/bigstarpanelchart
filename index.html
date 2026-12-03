@@ -1101,7 +1101,7 @@
             </div>
           </div>
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn-control" id="reScanBtn" style="border-color:var(--cyan-border); color:var(--cyan-bright);">
             🔍 Rescan Pair
           </button>
@@ -1124,9 +1124,17 @@
                 1–2 candle upward continuation confirmed with closed-candle rejection inside Demand OB.
               </div>
             </div>
-            <button class="btn-control" id="lockSignalNowBtn" style="background:var(--bg-elevated); border-color:var(--emerald-border); color:var(--emerald-bright);">
-              🔒 Lock Current Call/Put
-            </button>
+            <div style="display:flex; flex-wrap:wrap; gap:7px;">
+              <button class="btn-control" id="lockCallBtn" style="background:rgba(16,185,129,0.16); border-color:var(--emerald-border); color:var(--emerald-bright);">
+                🔒 Lock CALL
+              </button>
+              <button class="btn-control" id="lockPutBtn" style="background:rgba(244,63,94,0.16); border-color:var(--rose-border); color:var(--rose-bright);">
+                🔒 Lock PUT
+              </button>
+              <button class="btn-control" id="unlockSignalBtn">
+                🔓 Unlock
+              </button>
+            </div>
           </div>
 
           <div class="scanner-progress-wrap">
@@ -1295,6 +1303,7 @@
         candleTrigger: 'Closed Bear Engulfing',
         hasCandleRejection: true,
         lockedSignal: { side: 'PUT', label: 'PUT (DOWN)', triggerText: 'Closed Bear Engulfing', lockedAt: Date.now() },
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1324,6 +1333,7 @@
         candleTrigger: 'Closed Bull Pin Bar',
         hasCandleRejection: true,
         lockedSignal: { side: 'CALL', label: 'CALL (UP)', triggerText: 'Closed Bull Pin Bar', lockedAt: Date.now() },
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1353,6 +1363,7 @@
         candleTrigger: 'Wait Pullback to OB',
         hasCandleRejection: false,
         lockedSignal: null,
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1382,6 +1393,7 @@
         candleTrigger: 'Awaiting Closed Candle',
         hasCandleRejection: false,
         lockedSignal: null,
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1411,6 +1423,7 @@
         candleTrigger: 'Closed Bear Rejection',
         hasCandleRejection: true,
         lockedSignal: { side: 'PUT', label: 'PUT (DOWN)', triggerText: 'Closed Bear Rejection', lockedAt: Date.now() },
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1440,6 +1453,7 @@
         candleTrigger: 'Awaiting Closed Candle',
         hasCandleRejection: false,
         lockedSignal: null,
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1469,6 +1483,7 @@
         candleTrigger: 'Wait Pullback to OB',
         hasCandleRejection: false,
         lockedSignal: null,
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1498,6 +1513,7 @@
         candleTrigger: 'Choppy / No Bias',
         hasCandleRejection: false,
         lockedSignal: null,
+        manualUnlock: false,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1538,10 +1554,34 @@
       '1H': { window: '1–2 Hours', bars: '1–2 Candles', hint: '1H session binary expiry' }
     };
 
+    function syncApiBadgeUi() {
+      const btn = document.getElementById('openApiModalBtn');
+      const statusText = document.getElementById('apiStatusText');
+      if (dataMode === 'LIVE_API' && apiKey) {
+        btn.textContent = '⚡ API: Live';
+        btn.style.borderColor = 'var(--emerald-border)';
+        btn.style.color = 'var(--emerald-bright)';
+        if (statusText) {
+          statusText.textContent = '● Connected to Twelve Data Live Feed';
+          statusText.className = 'text-green fw-bold';
+        }
+      } else {
+        btn.textContent = '⚡ API: Demo Sim';
+        btn.style.borderColor = 'var(--cyan-border)';
+        btn.style.color = 'var(--cyan-bright)';
+        if (statusText) {
+          statusText.textContent = '● Demo Simulation Mode Active';
+          statusText.className = 'text-cyan fw-bold';
+        }
+      }
+    }
+
     function playAlertTone() {
       if (!soundEnabled) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -1594,7 +1634,6 @@
       return Math.min(99, Math.max(20, score));
     }
 
-    // 1–2 Candle Continuation Scanner
     function scanContinuationRoom(pair) {
       const pipSize = 1 / pair.pipMultiplier;
       const expected2CandleMove = Math.max(2, pair.atrPips * 1.35) * pipSize;
@@ -1677,13 +1716,12 @@
       return { canGo1to2, roomPct, label, detail, projectedPrice, isBullBias };
     }
 
-    // Auto-lock strong setups once, never flip back while locked
     function evaluateAndLockBinarySignal(pair) {
       const cont = scanContinuationRoom(pair);
       const score = computeScore(pair);
       const htfOk = isHtfAligned(pair);
 
-      if (!pair.lockedSignal && pair.spreadPips <= pair.normalSpread * 1.45 && score >= 72 && cont.canGo1to2) {
+      if (!pair.lockedSignal && !pair.manualUnlock && pair.spreadPips <= pair.normalSpread * 1.45 && score >= 72 && cont.canGo1to2) {
         if (pair.buyPct >= 62 && (pair.hasCandleRejection || (pair.atOrderBlock && htfOk))) {
           pair.lockedSignal = {
             side: 'CALL',
@@ -1740,23 +1778,38 @@
         label: '🔍 TAP TO SCAN',
         fullLabel: 'TAP TO SCAN & LOCK',
         cls: 'sig-wait-scan',
-        headline: '🔍 TOUCH/SCAN PAIR TO LOCK CALL OR PUT SIGNAL',
-        desc: 'Tap Rescan or Lock Signal once you verify 1–2 candle room and candle close.'
+        headline: '🔍 SCAN COMPLETE — LOCK CALL OR PUT SIGNAL TO TRADE',
+        desc: '1–2 candle room scanned. Use Lock CALL or Lock PUT so the signal stays locked.'
       };
     }
 
     function manualLockCurrentPair(pair, forcedSide = null) {
       const cont = scanContinuationRoom(pair);
       const side = forcedSide || (pair.buyPct >= 50 ? 'CALL' : 'PUT');
+      pair.manualUnlock = false;
       pair.lockedSignal = {
         side,
         label: side === 'CALL' ? 'CALL (UP)' : 'PUT (DOWN)',
-        triggerText: pair.hasCandleRejection ? pair.candleTrigger : `Scanner Lock (${cont.label})`,
+        triggerText: pair.hasCandleRejection ? pair.candleTrigger : `Manual Lock (${cont.label})`,
         lockedAt: Date.now()
       };
       showToast(`${pair.symbol} locked as ${side} signal — will not flip!`, true);
       updateAllViews();
-      if (modalSymbol === pair.symbol) populateScanModal(pair.symbol);
+      if (modalSymbol === pair.symbol) {
+        populateScanModal(pair.symbol);
+        scheduleCanvasDraw(pair);
+      }
+    }
+
+    function manualUnlockCurrentPair(pair) {
+      pair.lockedSignal = null;
+      pair.manualUnlock = true;
+      showToast(`${pair.symbol} unlocked.`);
+      updateAllViews();
+      if (modalSymbol === pair.symbol) {
+        populateScanModal(pair.symbol);
+        scheduleCanvasDraw(pair);
+      }
     }
 
     function updateClockAndSessions() {
@@ -2143,7 +2196,7 @@
       }
     }
 
-    function recalculateStake(pair) {
+    function recalculateStake() {
       const bal = Math.max(10, parseFloat(document.getElementById('binBalanceInput').value) || 1000);
       const riskPct = Math.max(0.2, parseFloat(document.getElementById('binRiskPctInput').value) || 1.0);
       const payout = Math.min(98, Math.max(50, parseFloat(document.getElementById('binPayoutInput').value) || 85));
@@ -2184,7 +2237,7 @@
         lockStateEl.textContent = `LOCKED (${sig.side} — NO FLIP)`;
         lockStateEl.className = sig.side === 'CALL' ? 'text-green' : 'text-red';
       } else {
-        lockStateEl.textContent = 'UNLOCKED (TAP LOCK)';
+        lockStateEl.textContent = 'UNLOCKED (TAP LOCK CALL/PUT)';
         lockStateEl.className = 'text-amber';
       }
 
@@ -2198,9 +2251,9 @@
         document.getElementById('scanDirSub').textContent = `Locked on ${pair.lockedSignal.triggerText}`;
       } else {
         const suggest = pair.buyPct >= 50 ? 'CALL (UP)' : 'PUT (DOWN)';
-        dirVal.textContent = `${suggest} (PENDING LOCK)`;
+        dirVal.textContent = `${suggest} (READY TO LOCK)`;
         dirVal.className = 'metric-tile-val text-amber';
-        document.getElementById('scanDirSub').textContent = 'Click "Lock Current Call/Put" to lock signal';
+        document.getElementById('scanDirSub').textContent = 'Click "Lock CALL" or "Lock PUT" to freeze signal';
       }
 
       const contVal = document.getElementById('scanContVal');
@@ -2216,7 +2269,7 @@
       document.getElementById('modalFvgRange').textContent = pair.hasFvg ? `${formatPrice(pair.fvgLow, pair.decimals)} – ${formatPrice(pair.fvgHigh, pair.decimals)}` : 'None';
       document.getElementById('modalHtfVal').textContent = pair.htfBias;
 
-      recalculateStake(pair);
+      recalculateStake();
 
       const checks = [
         { name: 'Signal Lock Protection', ok: sig.isLocked, tag: sig.isLocked ? `LOCKED ${sig.side}` : 'READY TO LOCK' },
@@ -2239,7 +2292,7 @@
       const beam = document.getElementById('scanBeam');
       bar.style.width = '25%';
       beam.style.display = 'block';
-      setTimeout(() => { bar.style.width = '70%'; }, 140);
+      setTimeout(() => { bar.style.width = '70%'; }, 130);
       setTimeout(() => {
         bar.style.width = '100%';
         beam.style.display = 'none';
@@ -2247,7 +2300,7 @@
         populateScanModal(pair.symbol);
         scheduleCanvasDraw(pair);
         updateAllViews();
-      }, 320);
+      }, 280);
     }
 
     function openScanModal(symbol) {
@@ -2262,6 +2315,7 @@
 
       populateScanModal(symbol);
       document.getElementById('scanModal').classList.add('open');
+      setTimeout(() => scheduleCanvasDraw(pair), 40);
       triggerScannerAnimation(pair);
 
       if (dataMode === 'LIVE_API' && apiKey) {
@@ -2292,8 +2346,8 @@
       if (!box || !canvas) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = box.clientWidth;
-      const h = box.clientHeight;
+      const w = Math.max(300, box.clientWidth);
+      const h = Math.max(180, box.clientHeight);
       if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
@@ -2558,18 +2612,26 @@
       }
     });
 
-    document.getElementById('lockSignalNowBtn').addEventListener('click', () => {
+    document.getElementById('lockCallBtn').addEventListener('click', () => {
       if (!modalSymbol) return;
       const pair = pairs.find(p => p.symbol === modalSymbol);
-      if (pair) manualLockCurrentPair(pair);
+      if (pair) manualLockCurrentPair(pair, 'CALL');
+    });
+
+    document.getElementById('lockPutBtn').addEventListener('click', () => {
+      if (!modalSymbol) return;
+      const pair = pairs.find(p => p.symbol === modalSymbol);
+      if (pair) manualLockCurrentPair(pair, 'PUT');
+    });
+
+    document.getElementById('unlockSignalBtn').addEventListener('click', () => {
+      if (!modalSymbol) return;
+      const pair = pairs.find(p => p.symbol === modalSymbol);
+      if (pair) manualUnlockCurrentPair(pair);
     });
 
     ['binBalanceInput', 'binRiskPctInput', 'binPayoutInput'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        if (!modalSymbol) return;
-        const pair = pairs.find(p => p.symbol === modalSymbol);
-        if (pair) recalculateStake(pair);
-      });
+      document.getElementById(id).addEventListener('input', recalculateStake);
     });
 
     document.getElementById('logTradeBtn').addEventListener('click', () => {
@@ -2626,6 +2688,7 @@
     apiKeyInput.value = apiKey;
     document.getElementById('openApiModalBtn').addEventListener('click', () => {
       apiKeyInput.value = apiKey;
+      syncApiBadgeUi();
       apiModal.classList.add('open');
     });
     document.getElementById('closeApiModalBtn').addEventListener('click', () => apiModal.classList.remove('open'));
@@ -2639,17 +2702,20 @@
       localStorage.setItem('ob_fx_td_key', apiKey);
       dataMode = 'LIVE_API';
       apiBatchCursor = 0;
+      syncApiBadgeUi();
       apiModal.classList.remove('open');
       startLiveFeed();
       fetchLiveTwelveDataBatch(4);
+      showToast('Twelve Data Live API saved & syncing!');
     });
     document.getElementById('useSimModeBtn').addEventListener('click', () => {
       dataMode = 'SIM';
       pairs.forEach(p => { p.dataSource = 'SIM'; });
-      document.getElementById('openApiModalBtn').textContent = '⚡ API: Demo Sim';
+      syncApiBadgeUi();
       apiModal.classList.remove('open');
       updateAllViews();
       startLiveFeed();
+      showToast('Switched to Demo Sim Mode.');
     });
 
     window.addEventListener('resize', () => {
@@ -2670,6 +2736,7 @@
       }
     }
 
+    syncApiBadgeUi();
     updateClockAndSessions();
     setInterval(updateClockAndSessions, 1000);
     updateAllViews();
