@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Binary Pro Scanner — Touch-to-Scan, 1–2 Candle Room &amp; Locked CALL/PUT</title>
+  <title>Binary Pro Scanner — Strict Closed-Candle Lock, 1–2 Candle Room &amp; Touch-to-Scan</title>
   <style>
     :root {
       --bg-base: #070b14;
@@ -870,9 +870,9 @@
         <div>
           <div class="brand-title">
             Binary <span class="accent">Pro Scanner</span>
-            <span class="pro-tag">Touch-to-Scan • 1–2 Candle Room • Locked CALL/PUT</span>
+            <span class="pro-tag">Strict Closed-Candle Lock • 1–2 Candle Room • Touch-to-Scan</span>
           </div>
-          <div class="brand-sub">All 8 Pairs Active on Every Timeframe • Body/Wick, Swing/FVG Room &amp; RSI/EMA Filters</div>
+          <div class="brand-sub">Locks Until Bar Close • Live Candle Never Flips Signal • All 8 Pairs Active</div>
         </div>
       </div>
 
@@ -908,10 +908,10 @@
           <span id="feedBtnLabel">Live</span>
         </button>
 
-        <button class="btn-control" id="instantTickBtn" title="Sync Candles & Refresh Scan Now">↻ Sync</button>
+        <button class="btn-control" id="instantTickBtn" title="Close Current Bar & Lock Fresh Signal">↻ Close Bar</button>
 
         <button class="btn-control" id="openApiModalBtn" style="border-color: var(--cyan-border); color: var(--cyan-bright);">
-          ⚡ Engine: Active
+          🔒 Strict Lock: ON
         </button>
       </div>
     </div>
@@ -930,7 +930,7 @@
         <div class="kpi-main">
           <div>
             <div style="font-size:1.12rem; font-weight:800;" id="kpiLockedPair">Scanning...</div>
-            <div class="mono text-green" style="font-size:0.72rem;" id="kpiLockedSub">1–2 Candle Room • Locked</div>
+            <div class="mono text-green" style="font-size:0.72rem;" id="kpiLockedSub">Holds Until Candle Close</div>
           </div>
           <div class="text-right">
             <span class="kpi-big-num text-green" id="kpiLockedCount">0</span>
@@ -951,7 +951,7 @@
         <div class="kpi-main">
           <div>
             <div style="font-size:1.12rem; font-weight:800;" id="kpiContPair">--</div>
-            <div class="mono text-cyan" style="font-size:0.72rem;" id="kpiContDesc">Clear path for +1–2 candles</div>
+            <div class="mono text-cyan" style="font-size:0.72rem;" id="kpiContDesc">Room beyond closed bar</div>
           </div>
           <div class="text-right">
             <span class="kpi-big-num text-cyan" id="kpiContPct">0%</span>
@@ -971,8 +971,8 @@
         </div>
         <div class="kpi-main">
           <div>
-            <div class="kpi-big-num text-amber" id="kpiExpiryVal">1–2 Min</div>
-            <div class="text-muted" style="font-size:0.72rem;" id="kpiExpiryHint">Matches 1–2 candle move</div>
+            <div class="kpi-big-num text-amber" id="kpiExpiryVal">1 Min</div>
+            <div class="text-muted" style="font-size:0.72rem;" id="kpiExpiryHint">Next candle after close</div>
           </div>
           <div class="text-right">
             <span class="mono fw-bold text-green" style="font-size:0.9rem;" id="kpiPayoutEst">86% Payout</span>
@@ -987,7 +987,7 @@
 
       <div class="kpi-card" id="kpiFlowCard">
         <div class="kpi-top">
-          <span class="kpi-label">Binary Order Flow Bias</span>
+          <span class="kpi-label">Closed-Bar Order Flow Bias</span>
           <span class="badge badge-strong-buy" id="kpiFlowBadge">BALANCED</span>
         </div>
         <div class="kpi-main">
@@ -1005,8 +1005,8 @@
           <div class="dual-bar-sell" id="kpiFlowSellBar" style="width:50%;"></div>
         </div>
         <div class="kpi-footer">
-          <span>All 8 Pairs Monitored</span>
-          <span class="mono" id="kpiSessionState">Active Session</span>
+          <span>Bar Close In: <strong class="text-cyan" id="barCountdownText">--s</strong></span>
+          <span class="mono" id="kpiSessionState">Strict Lock Active</span>
         </div>
       </div>
     </section>
@@ -1043,13 +1043,13 @@
     <section class="table-card">
       <div class="table-header-bar">
         <div>
-          <strong style="font-size:0.88rem;">All Pairs Binary Matrix — Tap Any Pair to Deep Scan &amp; Lock Signal</strong>
-          <span class="text-muted" style="font-size:0.72rem; margin-left:8px;">(Active TF: <strong class="text-cyan" id="activeTfLabel">1M</strong> • 1–2 Candle Room, Body/Wick, EMA &amp; RSI Filters)</span>
+          <strong style="font-size:0.88rem;">Closed-Candle Binary Matrix — Tap Any Pair to Deep Scan</strong>
+          <span class="text-muted" style="font-size:0.72rem; margin-left:8px;">(TF: <strong class="text-cyan" id="activeTfLabel">1M</strong> • Signal Locks Until Candle Close • Live Candle Shown Separately)</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.71rem; color:var(--text-secondary);">
-          <span><strong class="text-green">🟢 CALL 🔒:</strong> Up Room + Body/EMA/RSI OK</span>
-          <span><strong class="text-red">🔴 PUT 🔒:</strong> Down Room + Body/EMA/RSI OK</span>
-          <span><strong class="text-amber">🔍 SCAN:</strong> Tap Pair to Deep Scan</span>
+          <span><strong class="text-green">🟢 CALL 🔒:</strong> Locked Till Close</span>
+          <span><strong class="text-red">🔴 PUT 🔒:</strong> Locked Till Close</span>
+          <span><strong class="text-amber">⏳ NO LOCK:</strong> Waiting for Next Close</span>
         </div>
       </div>
 
@@ -1057,112 +1057,114 @@
         <table>
           <thead>
             <tr>
-              <th>Pair / Asset</th>
-              <th>Live Price</th>
+              <th>Pair</th>
+              <th>Closed Close / Live Tick</th>
+              <th>Closed Candle Bias</th>
               <th>1–2 Candle Room</th>
-              <th>Locked Signal</th>
-              <th>Trend &amp; RSI</th>
+              <th>Locked Signal (Next)</th>
+              <th>Score</th>
               <th>SMC / FVG</th>
-              <th class="text-center">Score</th>
-              <th class="text-right">Action</th>
+              <th class="text-right">Scan</th>
             </tr>
           </thead>
-          <tbody id="scannerTableBody"></tbody>
+          <tbody id="pairsTableBody"></tbody>
         </table>
       </div>
     </section>
-
   </main>
 
-  <footer>
-    Binary Pro Scanner • Multi-Timeframe (1M / 5M / 15M / 1H) • 1–2 Candle Continuation &amp; Confluence Filter Engine • Educational / Analytical Use
-  </footer>
-
-  <!-- DEEP SCAN & CHART MODAL -->
+  <!-- DEEP SCAN MODAL -->
   <div class="modal-backdrop" id="scanModal">
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
           <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-            <span style="font-size:1.1rem; font-weight:800;" id="modalPairTitle">EUR/USD</span>
-            <span class="badge badge-neutral" id="modalTfBadge">1M</span>
+            <span id="modalPairTitle" style="font-size:1.1rem; font-weight:800;">EUR/USD</span>
+            <span class="badge badge-smc-bull" id="modalTfBadge">1M</span>
             <span class="entry-signal-pill sig-wait-scan" id="modalLockedPill">SCANNING...</span>
+            <span class="badge badge-neutral mono" id="modalBarTimerBadge">Next Close: --s</span>
           </div>
-          <div class="text-muted mono" style="font-size:0.72rem; margin-top:3px;" id="modalPriceLine">Price: 0.00000 | Expiry: 1–2 Min</div>
+          <div class="text-muted" style="font-size:0.72rem; margin-top:2px;" id="modalPairSub">
+            Locked strictly until bar close • Live candle fluctuations do not alter lock
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-control" id="modalRescanBtn" style="border-color: var(--emerald-border); color: var(--emerald-bright);">⚡ Scan &amp; Lock Signal</button>
-          <button type="button" class="btn-control" id="modalCopySignalBtn">📋 Copy Signal</button>
-          <button type="button" class="btn-control" id="modalLogTradeBtn" style="border-color: var(--cyan-border); color: var(--cyan-bright);">➕ Log Signal</button>
-          <button type="button" class="btn-control" id="closeScanModalBtn">✕ Close</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-control" id="rescanPairBtn">↻ Force Close &amp; Lock</button>
+          <button class="btn-control" id="closeScanModalBtn">✕ Close</button>
         </div>
       </div>
 
       <div class="modal-body">
-        <!-- Scanner Progress & 3 Core Metrics -->
+        <!-- SCANNER STATUS BOX -->
         <div class="panel-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="font-size:0.84rem;" id="modalScanStatusText">Deep Scan Complete — 1–2 Candle Continuation &amp; Filter Check</strong>
-            <span class="mono text-cyan" style="font-size:0.74rem;" id="modalScoreSummary">Score: 0 / 100</span>
+            <span class="mono text-cyan fw-bold" style="font-size:0.78rem;" id="scanStatusText">Reading closed candle lock...</span>
+            <span class="mono text-muted" style="font-size:0.72rem;" id="scanStepLabel">Strict Bar-Close Lock</span>
           </div>
           <div class="scanner-progress-wrap">
-            <div class="scanner-progress-bar" id="modalProgressBar" style="width:100%;"></div>
-            <div class="scan-beam" id="modalScanBeam"></div>
+            <div class="scanner-progress-bar" id="scanProgressBar" style="width:100%;"></div>
+            <div class="scan-beam" id="scanBeam"></div>
           </div>
 
           <div class="scan-metrics-grid">
             <div class="metric-tile">
-              <div class="metric-tile-title">1–2 Candle Room</div>
-              <div class="metric-tile-val text-cyan" id="mRoomVal">--</div>
+              <div class="metric-tile-title">1. Closed Candle Body / Wick</div>
+              <div class="metric-tile-val" id="mBodyWickVal">--</div>
+              <div class="metric-tile-sub" id="mBodyWickSub">--</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-title">2. 1–2 Candle Move Room</div>
+              <div class="metric-tile-val" id="mRoomVal">--</div>
               <div class="metric-tile-sub" id="mRoomSub">--</div>
             </div>
             <div class="metric-tile">
-              <div class="metric-tile-title">Body / Wick &amp; Streak Guard</div>
-              <div class="metric-tile-val" id="mBodyVal">--</div>
-              <div class="metric-tile-sub" id="mBodySub">--</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-tile-title">EMA Slope &amp; RSI Guard</div>
-              <div class="metric-tile-val" id="mEmaRsiVal">--</div>
-              <div class="metric-tile-sub" id="mEmaRsiSub">--</div>
-            </div>
-          </div>
-
-          <!-- Binary Payout & Stake Helper -->
-          <div class="binary-exec-grid">
-            <div class="calc-field">
-              <label for="calcAmountInput">Trade Stake ($)</label>
-              <input type="number" id="calcAmountInput" value="25" min="1" step="1" />
-            </div>
-            <div class="calc-field">
-              <label for="calcPayoutInput">Payout (%)</label>
-              <input type="number" id="calcPayoutInput" value="86" min="10" max="99" step="1" />
-            </div>
-            <div class="calc-field">
-              <label>Estimated Profit</label>
-              <div class="mono text-green fw-bold" style="font-size:0.9rem; padding-top:2px;" id="calcProfitOut">+$21.50</div>
-            </div>
-            <div class="calc-field">
-              <label>Target Expiry</label>
-              <div class="mono text-amber fw-bold" style="font-size:0.9rem; padding-top:2px;" id="calcExpiryOut">1–2 Candles</div>
+              <div class="metric-tile-title">3. EMA &amp; RSI Filter</div>
+              <div class="metric-tile-val" id="mFilterVal">--</div>
+              <div class="metric-tile-sub" id="mFilterSub">--</div>
             </div>
           </div>
         </div>
 
-        <!-- Chart & Confluence Checklist -->
+        <!-- BINARY RISK & LOG PANEL -->
+        <div class="panel-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong class="text-cyan" style="font-size:0.78rem;">⚡ Next-Candle Binary Execution &amp; Risk Calculator</strong>
+            <button class="inspect-btn" id="logSignalBtn">+ Log Locked Signal</button>
+          </div>
+          <div class="binary-exec-grid">
+            <div class="calc-field">
+              <label>Stake ($)</label>
+              <input type="number" id="calcStake" value="25" min="1" step="1" />
+            </div>
+            <div class="calc-field">
+              <label>Payout (%)</label>
+              <input type="number" id="calcPayout" value="86" min="10" max="100" step="1" />
+            </div>
+            <div class="calc-field">
+              <label>Target Expiry</label>
+              <input type="text" id="calcExpiry" value="1 Min" readonly />
+            </div>
+            <div class="calc-field">
+              <label>Est. Profit</label>
+              <input type="text" id="calcProfit" value="+$21.50" readonly style="color:var(--emerald-bright);" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CHART & CHECKLIST -->
         <div class="modal-grid">
           <div class="panel-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-              <strong style="font-size:0.82rem;">Candlestick + EMA(9/21) + 1–2 Candle Projection</strong>
-              <span class="text-muted mono" style="font-size:0.7rem;" id="chartLegendHint">Green/Red = Candles • Cyan/Amber = EMA • Dashed = Room</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:0.8rem;">Candles (Closed + Developing), Swing Room &amp; FVG</strong>
+              <span class="mono text-muted" style="font-size:0.7rem;" id="chartLegendHint">Cyan Dashed = Closed Close • Rightmost = Live Bar</span>
             </div>
             <div class="canvas-wrap">
-              <canvas id="candleChartCanvas"></canvas>
+              <canvas id="scannerCanvas"></canvas>
             </div>
           </div>
 
           <div class="panel-box">
-            <strong style="font-size:0.82rem;">Confluence Score Breakdown</strong>
+            <strong style="font-size:0.8rem;">Strict Lock Checklist</strong>
             <div class="checklist-box" id="modalChecklist"></div>
           </div>
         </div>
@@ -1170,1073 +1172,948 @@
     </div>
   </div>
 
-  <!-- TRADE / SIGNAL LOGS MODAL -->
+  <!-- LOGS / JOURNAL MODAL -->
   <div class="modal-backdrop" id="journalModal">
     <div class="modal-dialog" style="max-width:760px;">
       <div class="modal-header">
         <div>
-          <strong style="font-size:1rem;">📒 Signal &amp; Trade Logs</strong>
-          <div class="text-muted" style="font-size:0.72rem;">Logged locked signals with timeframe, expiry &amp; result tracker</div>
+          <strong style="font-size:1rem;">📒 Locked Signal Logs</strong>
+          <div class="text-muted" style="font-size:0.72rem;">Signals captured only on closed-candle locks</div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-control" id="clearJournalBtn" style="border-color: var(--rose-border); color: var(--rose-bright);">🗑 Clear Logs</button>
-          <button type="button" class="btn-control" id="closeJournalModalBtn">✕ Close</button>
+          <button class="btn-control" id="clearJournalBtn">🗑 Clear</button>
+          <button class="btn-control" id="closeJournalModalBtn">✕ Close</button>
         </div>
       </div>
-      <div class="modal-body" id="journalModalBody"></div>
+      <div class="modal-body" id="journalBody"></div>
     </div>
   </div>
 
-  <!-- SCANNER ENGINE & FILTERS MODAL -->
-  <div class="modal-backdrop" id="apiModal">
-    <div class="modal-dialog" style="max-width:640px;">
+  <!-- LOCK RULE INFO MODAL -->
+  <div class="modal-backdrop" id="engineModal">
+    <div class="modal-dialog" style="max-width:580px;">
       <div class="modal-header">
-        <div>
-          <strong style="font-size:1rem;">⚡ Scanner Engine &amp; Filter Rules</strong>
-          <div class="text-muted" style="font-size:0.72rem;">Configure lock threshold, feed speed &amp; inspect active rules</div>
-        </div>
-        <button type="button" class="btn-control" id="closeApiModalBtn">✕ Close</button>
+        <strong style="font-size:1rem;">🔒 Strict Closed-Candle Lock Rules</strong>
+        <button class="btn-control" id="closeEngineModalBtn">✕ Close</button>
       </div>
-      <div class="modal-body">
-        <div class="panel-box">
-          <div class="binary-exec-grid" style="grid-template-columns: repeat(2, 1fr);">
-            <div class="calc-field">
-              <label for="minLockScoreInput">Minimum Lock Score (55–90)</label>
-              <input type="number" id="minLockScoreInput" value="68" min="55" max="90" step="1" />
-            </div>
-            <div class="calc-field">
-              <label for="tickSpeedSelect">Feed Interval</label>
-              <select id="tickSpeedSelect" class="sort-select" style="width:100%; margin-top:2px;">
-                <option value="1200">Fast (1.2s)</option>
-                <option value="2200" selected>Normal (2.2s)</option>
-                <option value="4000">Calm (4.0s)</option>
-              </select>
-            </div>
-          </div>
-          <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
-            <button type="button" class="btn-control" id="unlockAllSignalsBtn">🔓 Unlock All &amp; Refresh</button>
-            <button type="button" class="btn-control" id="saveEngineSettingsBtn" style="background: var(--emerald); color: #04100a; border-color: var(--emerald);">✓ Apply Settings</button>
-          </div>
-        </div>
-
-        <div class="panel-box" style="font-size:0.77rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:7px;">
-          <div class="fw-bold text-cyan">Active Signal Filters Across Every Timeframe (1M, 5M, 15M, 1H):</div>
-          <div>1. <strong>1–2 Candle Room:</strong> Measures space to nearest swing high/low or FVG obstacle so price has room for 1–2 continuation candles.</div>
-          <div>2. <strong>Body-to-Wick &amp; Streak Guard:</strong> Rejects weak doji/long-wick candles and penalizes overextended 4+ candle streaks.</div>
-          <div>3. <strong>EMA Slope &amp; RSI Guard:</strong> Checks EMA separation/slope and blocks chasing extreme RSI (&gt;76 CALL / &lt;24 PUT) without momentum.</div>
-          <div>4. <strong>Touch-to-Scan Lock:</strong> Tapping Scan &amp; Lock refreshes market scan immediately and locks a clear CALL or PUT signal.</div>
-        </div>
+      <div class="modal-body" style="font-size:0.8rem; color:var(--text-secondary);">
+        <p><strong class="text-green">1. Zero Mid-Candle Flip:</strong> Ek baar signal lock ho gaya to chalti candle ke upar-neeche jaane se wo nahi badlega—agali candle close hone tak lock pakka rahega.</p>
+        <p><strong class="text-cyan">2. Closed-Bar Setup Required:</strong> Signal sirf pichli closed candle par lock hota hai jab body ≥ 55%, opposite wick ≤ 30%, 1–2 candle room ≥ 50%, aur EMA + RSI align hon.</p>
+        <p><strong class="text-amber">3. Clean Decision Window:</strong> Jab candle close hoti hai, tabhi naya evaluation hota hai taaki tum bina panic kiye next candle par trade execute kar sako.</p>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- TOAST -->
   <div class="toast-banner" id="toastBanner">
-    <span id="toastMessage">Signal Updated</span>
+    <span id="toastText"></span>
   </div>
+
+  <footer>
+    Binary Pro Scanner • Strict Closed-Candle Signal Lock Engine • Educational &amp; Technical Analysis Tool (Not Financial Advice)
+  </footer>
 
   <script>
-    (function () {
-      const TIMEFRAMES = ["1M", "5M", "15M", "1H"];
-      const TF_META = {
-        "1M":  { expiry: "1–2 Min",   candlesHint: "1–2 candles (1–2m)",  payout: 86, volScale: 1.00 },
-        "5M":  { expiry: "5–10 Min",  candlesHint: "1–2 candles (5–10m)", payout: 85, volScale: 1.45 },
-        "15M": { expiry: "15–30 Min", candlesHint: "1–2 candles (15–30m)",payout: 84, volScale: 2.10 },
-        "1H":  { expiry: "1–2 Hours", candlesHint: "1–2 candles (1–2h)",  payout: 83, volScale: 3.10 }
-      };
+    const PAIRS_CONFIG = [
+      { symbol: "EUR/USD", base: "EUR", quote: "USD", price: 1.08420, pip: 0.0001, decimals: 5, core: true, payout: 86 },
+      { symbol: "GBP/USD", base: "GBP", quote: "USD", price: 1.27150, pip: 0.0001, decimals: 5, core: true, payout: 85 },
+      { symbol: "USD/JPY", base: "USD", quote: "JPY", price: 154.680, pip: 0.01, decimals: 3, core: true, payout: 86 },
+      { symbol: "XAU/USD", base: "XAU", quote: "USD", price: 2642.50, pip: 0.10, decimals: 2, core: true, gold: true, payout: 84 },
+      { symbol: "AUD/USD", base: "AUD", quote: "USD", price: 0.65340, pip: 0.0001, decimals: 5, payout: 85 },
+      { symbol: "USD/CHF", base: "USD", quote: "CHF", price: 0.88490, pip: 0.0001, decimals: 5, payout: 84 },
+      { symbol: "EUR/JPY", base: "EUR", quote: "JPY", price: 167.720, pip: 0.01, decimals: 3, payout: 85 },
+      { symbol: "GBP/JPY", base: "GBP", quote: "JPY", price: 196.640, pip: 0.01, decimals: 3, payout: 83 }
+    ];
 
-      const PAIRS_CONFIG = [
-        { symbol: "EUR/USD", code: "EU", price: 1.08640, digits: 5, step: 0.00018, tag: "CORE", gold: false },
-        { symbol: "GBP/USD", code: "GU", price: 1.27420, digits: 5, step: 0.00022, tag: "CORE", gold: false },
-        { symbol: "USD/JPY", code: "UJ", price: 154.680, digits: 3, step: 0.035,   tag: "LIVE", gold: false },
-        { symbol: "XAU/USD", code: "AU", price: 2684.50, digits: 2, step: 1.35,    tag: "GOLD", gold: true  },
-        { symbol: "AUD/USD", code: "AD", price: 0.65310, digits: 5, step: 0.00015, tag: "LIVE", gold: false },
-        { symbol: "USD/CHF", code: "UC", price: 0.88290, digits: 5, step: 0.00017, tag: "CORE", gold: false },
-        { symbol: "EUR/JPY", code: "EJ", price: 168.040, digits: 3, step: 0.042,   tag: "LIVE", gold: false },
-        { symbol: "GBP/JPY", code: "GJ", price: 197.120, digits: 3, step: 0.055,   tag: "GOLD", gold: false }
+    const TF_SECONDS = { "1M": 60, "5M": 300, "15M": 900, "1H": 3600 };
+    const TF_EXPIRY_LABEL = { "1M": "1 Min", "5M": "5 Min", "15M": "15 Min", "1H": "1 Hour" };
+
+    const state = {
+      tf: "1M",
+      filter: "ALL",
+      sort: "LOCKED_FIRST",
+      search: "",
+      isLive: true,
+      soundOn: true,
+      selectedSymbol: null,
+      marketData: {},
+      journal: [],
+      lastAutoCloseSlot: {}
+    };
+
+    function createInitialCandles(basePrice, pip, count = 42) {
+      const candles = [];
+      let price = basePrice * (1 - (Math.random() - 0.5) * 0.004);
+      const stepBase = pip * (basePrice > 500 ? 18 : basePrice > 50 ? 14 : 12);
+
+      for (let i = 0; i < count; i++) {
+        const open = price;
+        const drift = Math.sin(i * 0.35) * 0.35 + (Math.random() - 0.48);
+        const bodySize = Math.max(pip * 2, stepBase * (0.25 + Math.random() * 1.15));
+        const close = open + (drift >= 0 ? bodySize : -bodySize);
+        const upperWick = bodySize * (0.1 + Math.random() * 0.65);
+        const lowerWick = bodySize * (0.1 + Math.random() * 0.65);
+        const high = Math.max(open, close) + upperWick;
+        const low = Math.min(open, close) - lowerWick;
+
+        candles.push({ open, high, low, close, closed: true });
+        price = close;
+      }
+      return candles;
+    }
+
+    function computeEMA(values, period) {
+      if (!values.length) return 0;
+      const k = 2 / (period + 1);
+      let ema = values[0];
+      for (let i = 1; i < values.length; i++) {
+        ema = values[i] * k + ema * (1 - k);
+      }
+      return ema;
+    }
+
+    function computeRSI(candles, period = 14) {
+      if (candles.length < period + 1) return 50;
+      let gains = 0, losses = 0;
+      for (let i = candles.length - period; i < candles.length; i++) {
+        const diff = candles[i].close - candles[i - 1].close;
+        if (diff >= 0) gains += diff;
+        else losses += Math.abs(diff);
+      }
+      const avgGain = gains / period;
+      const avgLoss = losses / period;
+      if (avgLoss === 0) return 75;
+      const rs = avgGain / avgLoss;
+      return 100 - (100 / (1 + rs));
+    }
+
+    function evaluateClosedCandleSignal(pairCfg, closedCandles) {
+      const last = closedCandles[closedCandles.length - 1];
+      const prev = closedCandles[closedCandles.length - 2] || last;
+      const closes = closedCandles.map(c => c.close);
+
+      const ema20 = computeEMA(closes, 20);
+      const ema50 = computeEMA(closes, 50);
+      const rsi = computeRSI(closedCandles, 14);
+
+      const range = Math.max(last.high - last.low, pairCfg.pip);
+      const body = Math.abs(last.close - last.open);
+      const bodyPct = Math.round((body / range) * 100);
+      const isBullClosed = last.close > last.open;
+      const isBearClosed = last.close < last.open;
+
+      const upperWick = last.high - Math.max(last.open, last.close);
+      const lowerWick = Math.min(last.open, last.close) - last.low;
+      const upperWickPct = Math.round((upperWick / range) * 100);
+      const lowerWickPct = Math.round((lowerWick / range) * 100);
+
+      const recentSlice = closedCandles.slice(-13, -1);
+      const swingHigh = recentSlice.length ? Math.max(...recentSlice.map(c => c.high)) : last.high * 1.001;
+      const swingLow = recentSlice.length ? Math.min(...recentSlice.map(c => c.low)) : last.low * 0.999;
+
+      const avgCandleSize = closedCandles.slice(-10).reduce((acc, c) => acc + Math.max(c.high - c.low, pairCfg.pip), 0) / 10;
+      const twoCandleBudget = Math.max(avgCandleSize * 2, pairCfg.pip * 5);
+
+      const roomUpDist = Math.max(0, swingHigh - last.close);
+      const roomDownDist = Math.max(0, last.close - swingLow);
+
+      const roomUpPct = Math.min(100, Math.round((roomUpDist / twoCandleBudget) * 100));
+      const roomDownPct = Math.min(100, Math.round((roomDownDist / twoCandleBudget) * 100));
+
+      let smcTag = "OB + FVG";
+      let hasFvg = true;
+      if (closedCandles.length >= 3) {
+        const c1 = closedCandles[closedCandles.length - 3];
+        const c3 = closedCandles[closedCandles.length - 1];
+        if (c3.low > c1.high) {
+          smcTag = "Bull FVG";
+          hasFvg = true;
+        } else if (c3.high < c1.low) {
+          smcTag = "Bear FVG";
+          hasFvg = true;
+        } else if (isBullClosed && ema20 >= ema50) {
+          smcTag = "Bull OB";
+          hasFvg = false;
+        } else if (isBearClosed && ema20 <= ema50) {
+          smcTag = "Bear OB";
+          hasFvg = false;
+        } else {
+          smcTag = "Range / Sweep";
+          hasFvg = false;
+        }
+      }
+
+      // Strict closed-candle thresholds so lock is clean and reliable
+      const strongBullBody = isBullClosed && bodyPct >= 55 && upperWickPct <= 30;
+      const strongBearBody = isBearClosed && bodyPct >= 55 && lowerWickPct <= 30;
+
+      const callEmaRsiOk = ema20 >= ema50 * 0.9995 && rsi >= 51 && rsi <= 75;
+      const putEmaRsiOk = ema20 <= ema50 * 1.0005 && rsi <= 49 && rsi >= 25;
+
+      const callRoomOk = roomUpPct >= 50;
+      const putRoomOk = roomDownPct >= 50;
+
+      let lockedDirection = "NONE";
+      let lockedLabel = "NO LOCK";
+      let roomPct = Math.max(roomUpPct, roomDownPct);
+      let roomSummary = roomUpPct >= roomDownPct
+        ? `${roomUpPct}% Up Room (1–2c)`
+        : `${roomDownPct}% Down Room (1–2c)`;
+
+      let score = 52;
+      let closedBias = "NEUTRAL";
+
+      if (isBullClosed && bodyPct >= 45) closedBias = "BULLISH";
+      else if (isBearClosed && bodyPct >= 45) closedBias = "BEARISH";
+
+      if (strongBullBody && callRoomOk && callEmaRsiOk) {
+        lockedDirection = "CALL";
+        lockedLabel = "CALL 🔒";
+        roomPct = roomUpPct;
+        roomSummary = `${roomUpPct}% Up Room (1–2c)`;
+        score = Math.min(96, 75 + Math.round(bodyPct * 0.14) + (hasFvg ? 5 : 0) + (ema20 > ema50 ? 4 : 0));
+      } else if (strongBearBody && putRoomOk && putEmaRsiOk) {
+        lockedDirection = "PUT";
+        lockedLabel = "PUT 🔒";
+        roomPct = roomDownPct;
+        roomSummary = `${roomDownPct}% Down Room (1–2c)`;
+        score = Math.min(96, 75 + Math.round(bodyPct * 0.14) + (hasFvg ? 5 : 0) + (ema20 < ema50 ? 4 : 0));
+      } else {
+        lockedDirection = "NONE";
+        lockedLabel = "NO LOCK";
+        const baseScore = 42 + Math.round(bodyPct * 0.2) + Math.round(roomPct * 0.15);
+        score = Math.min(73, Math.max(38, baseScore));
+      }
+
+      const callBiasPct = lockedDirection === "CALL"
+        ? Math.min(89, Math.max(65, score - 5))
+        : lockedDirection === "PUT"
+          ? Math.max(16, 100 - score)
+          : Math.min(66, Math.max(34, Math.round(rsi)));
+      const putBiasPct = 100 - callBiasPct;
+
+      return {
+        closedClose: last.close,
+        closedOpen: last.open,
+        prevClosedClose: prev.close,
+        closedBias,
+        bodyPct,
+        upperWickPct,
+        lowerWickPct,
+        roomPct,
+        roomUpPct,
+        roomDownPct,
+        roomSummary,
+        swingHigh,
+        swingLow,
+        ema20,
+        ema50,
+        rsi,
+        smcTag,
+        hasFvg,
+        lockedDirection,
+        lockedLabel,
+        score,
+        callBiasPct,
+        putBiasPct,
+        lockedAt: new Date().toLocaleTimeString([], { hour12: false })
+      };
+    }
+
+    function initMarketData() {
+      Object.keys(TF_SECONDS).forEach(tf => {
+        state.marketData[tf] = {};
+        PAIRS_CONFIG.forEach(cfg => {
+          const candles = createInitialCandles(cfg.price, cfg.pip, 42);
+          const lastClosed = candles[candles.length - 1];
+          const liveCandle = {
+            open: lastClosed.close,
+            high: lastClosed.close + cfg.pip * 2,
+            low: lastClosed.close - cfg.pip * 2,
+            close: lastClosed.close,
+            closed: false
+          };
+          const lockedSignal = evaluateClosedCandleSignal(cfg, candles);
+          state.marketData[tf][cfg.symbol] = {
+            candles,
+            liveCandle,
+            lockedSignal,
+            lastTickDir: "flat"
+          };
+        });
+      });
+    }
+
+    // Only mutates developing candle; lockedSignal stays frozen until bar closes
+    function tickDevelopingCandles() {
+      if (!state.isLive) return;
+
+      Object.keys(TF_SECONDS).forEach(tf => {
+        PAIRS_CONFIG.forEach(cfg => {
+          const entry = state.marketData[tf][cfg.symbol];
+          const lc = entry.liveCandle;
+          const prevClose = lc.close;
+          const moveUnit = cfg.pip * (cfg.price > 500 ? 6 : cfg.price > 50 ? 4.5 : 3.5);
+          const delta = (Math.random() - 0.495) * moveUnit * 2;
+
+          const nextClose = Math.max(cfg.pip * 10, lc.close + delta);
+          lc.close = nextClose;
+          lc.high = Math.max(lc.high, nextClose);
+          lc.low = Math.min(lc.low, nextClose);
+
+          entry.lastTickDir = nextClose > prevClose ? "up" : nextClose < prevClose ? "down" : "flat";
+        });
+      });
+
+      renderAll();
+    }
+
+    function closeBarsForTimeframe(tf, manualSync = false) {
+      const newlyLocked = [];
+
+      PAIRS_CONFIG.forEach(cfg => {
+        const entry = state.marketData[tf][cfg.symbol];
+        const prevLockDir = entry.lockedSignal.lockedDirection;
+
+        const finalized = {
+          open: entry.liveCandle.open,
+          high: entry.liveCandle.high,
+          low: entry.liveCandle.low,
+          close: entry.liveCandle.close,
+          closed: true
+        };
+
+        entry.candles.push(finalized);
+        if (entry.candles.length > 65) entry.candles.shift();
+
+        entry.liveCandle = {
+          open: finalized.close,
+          high: finalized.close,
+          low: finalized.close,
+          close: finalized.close,
+          closed: false
+        };
+
+        // Re-lock strictly from newly closed candle
+        entry.lockedSignal = evaluateClosedCandleSignal(cfg, entry.candles);
+
+        if (
+          tf === state.tf &&
+          entry.lockedSignal.lockedDirection !== "NONE" &&
+          entry.lockedSignal.lockedDirection !== prevLockDir
+        ) {
+          newlyLocked.push({
+            symbol: cfg.symbol,
+            dir: entry.lockedSignal.lockedDirection,
+            score: entry.lockedSignal.score
+          });
+        }
+      });
+
+      if (newlyLocked.length && !manualSync) {
+        const top = newlyLocked[0];
+        playAlertSound(top.dir === "CALL");
+        showToast(`🔒 Closed-Bar Lock (${tf}): ${top.symbol} → ${top.dir} (Holds till next close)`);
+      } else if (manualSync && tf === state.tf) {
+        showToast(`↻ Closed ${tf} bar & locked fresh signal`);
+      }
+
+      renderAll();
+    }
+
+    function playAlertSound(isBull) {
+      if (!state.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(isBull ? 660 : 440, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      const txt = document.getElementById("toastText");
+      txt.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function formatPrice(val, decimals) {
+      return Number(val).toFixed(decimals);
+    }
+
+    function getRowsForCurrentTf() {
+      const tfMap = state.marketData[state.tf];
+      return PAIRS_CONFIG.map(cfg => {
+        const entry = tfMap[cfg.symbol];
+        return {
+          cfg,
+          entry,
+          sig: entry.lockedSignal,
+          livePrice: entry.liveCandle.close
+        };
+      });
+    }
+
+    function getFilteredSortedRows() {
+      let rows = getRowsForCurrentTf();
+
+      if (state.filter === "LOCKED_ONLY") {
+        rows = rows.filter(r => r.sig.lockedDirection !== "NONE");
+      } else if (state.filter === "CONTINUATION_OK") {
+        rows = rows.filter(r => r.sig.roomPct >= 55);
+      } else if (state.filter === "A_PLUS") {
+        rows = rows.filter(r => r.sig.score >= 75);
+      } else if (state.filter === "OB_FVG") {
+        rows = rows.filter(r => r.sig.hasFvg);
+      }
+
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        rows = rows.filter(r =>
+          r.cfg.symbol.toLowerCase().includes(q) ||
+          r.cfg.base.toLowerCase().includes(q) ||
+          r.cfg.quote.toLowerCase().includes(q) ||
+          (r.cfg.gold && "gold".includes(q))
+        );
+      }
+
+      rows.sort((a, b) => {
+        if (state.sort === "LOCKED_FIRST") {
+          const aLock = a.sig.lockedDirection !== "NONE" ? 1 : 0;
+          const bLock = b.sig.lockedDirection !== "NONE" ? 1 : 0;
+          if (bLock !== aLock) return bLock - aLock;
+          return b.sig.score - a.sig.score;
+        }
+        if (state.sort === "CONT_DESC") return b.sig.roomPct - a.sig.roomPct;
+        if (state.sort === "SCORE_DESC") return b.sig.score - a.sig.score;
+        if (state.sort === "BUY_DESC") return b.sig.callBiasPct - a.sig.callBiasPct;
+        if (state.sort === "SELL_DESC") return b.sig.putBiasPct - a.sig.putBiasPct;
+        return 0;
+      });
+
+      return rows;
+    }
+
+    function renderKpisAndCounts(allRows) {
+      const lockedRows = allRows.filter(r => r.sig.lockedDirection !== "NONE");
+      const contRows = allRows.filter(r => r.sig.roomPct >= 55);
+      const aPlusRows = allRows.filter(r => r.sig.score >= 75);
+      const fvgRows = allRows.filter(r => r.sig.hasFvg);
+
+      document.getElementById("cntAll").textContent = `(${allRows.length})`;
+      document.getElementById("cntLocked").textContent = `(${lockedRows.length})`;
+      document.getElementById("cntCont").textContent = `(${contRows.length})`;
+      document.getElementById("cntAPlus").textContent = `(${aPlusRows.length})`;
+      document.getElementById("cntFvg").textContent = `(${fvgRows.length})`;
+
+      document.getElementById("kpiLockedCount").textContent = String(lockedRows.length);
+      if (lockedRows.length) {
+        const bestLock = [...lockedRows].sort((a, b) => b.sig.score - a.sig.score)[0];
+        document.getElementById("kpiLockedPair").textContent = `${bestLock.cfg.symbol} (${bestLock.sig.lockedLabel})`;
+        document.getElementById("kpiLockedSub").textContent = `Score ${bestLock.sig.score} • Locked Till Close`;
+        document.getElementById("kpiLockedBadge").textContent = `${lockedRows.length} LOCKED`;
+        document.getElementById("kpiLockedBadge").className = "badge badge-strong-buy";
+      } else {
+        document.getElementById("kpiLockedPair").textContent = "No Lock Yet";
+        document.getElementById("kpiLockedSub").textContent = "Holds until next candle close";
+        document.getElementById("kpiLockedBadge").textContent = "0 LOCKS";
+        document.getElementById("kpiLockedBadge").className = "badge badge-neutral";
+      }
+
+      const bestRoomRow = [...allRows].sort((a, b) => b.sig.roomPct - a.sig.roomPct)[0];
+      if (bestRoomRow) {
+        document.getElementById("kpiContPair").textContent = bestRoomRow.cfg.symbol;
+        document.getElementById("kpiContDesc").textContent = bestRoomRow.sig.roomSummary;
+        document.getElementById("kpiContPct").textContent = `${bestRoomRow.sig.roomPct}%`;
+      }
+
+      document.getElementById("kpiExpiryTfBadge").textContent = `${state.tf} CHART`;
+      document.getElementById("kpiExpiryVal").textContent = TF_EXPIRY_LABEL[state.tf] || "1 Min";
+      document.getElementById("kpiExpiryHint").textContent = `Next ${state.tf} candle after close`;
+      const avgPay = Math.round(allRows.reduce((s, r) => s + r.cfg.payout, 0) / allRows.length);
+      document.getElementById("kpiPayoutEst").textContent = `${avgPay}% Payout`;
+
+      const avgCall = Math.round(allRows.reduce((s, r) => s + r.sig.callBiasPct, 0) / allRows.length);
+      const avgPut = 100 - avgCall;
+      document.getElementById("kpiFlowBuy").textContent = `${avgCall}%`;
+      document.getElementById("kpiFlowSell").textContent = `${avgPut}%`;
+      document.getElementById("kpiFlowBuyBar").style.width = `${avgCall}%`;
+      document.getElementById("kpiFlowSellBar").style.width = `${avgPut}%`;
+
+      const flowBadge = document.getElementById("kpiFlowBadge");
+      if (avgCall >= 56) {
+        flowBadge.textContent = "CALL BIAS";
+        flowBadge.className = "badge badge-strong-buy";
+      } else if (avgPut >= 56) {
+        flowBadge.textContent = "PUT BIAS";
+        flowBadge.className = "badge badge-strong-sell";
+      } else {
+        flowBadge.textContent = "BALANCED";
+        flowBadge.className = "badge badge-neutral";
+      }
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById("pairsTableBody");
+      document.getElementById("activeTfLabel").textContent = state.tf;
+
+      if (!rows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="text-center text-muted" style="padding:28px;">
+              No pairs match the current filter. Try switching to <strong>All Pairs</strong>.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ cfg, entry, sig, livePrice }) => {
+        const tickClass = entry.lastTickDir === "up" ? "tick-up" : entry.lastTickDir === "down" ? "tick-down" : "";
+        const liveDiff = livePrice - sig.closedClose;
+        const liveDiffText = (liveDiff >= 0 ? "+" : "") + formatPrice(liveDiff, cfg.decimals);
+        const liveColorClass = liveDiff >= 0 ? "text-green" : "text-red";
+
+        let biasBadge = `<span class="badge badge-neutral">NEUTRAL</span>`;
+        if (sig.closedBias === "BULLISH") biasBadge = `<span class="badge badge-strong-buy">▲ BULL BAR</span>`;
+        else if (sig.closedBias === "BEARISH") biasBadge = `<span class="badge badge-strong-sell">▼ BEAR BAR</span>`;
+
+        let sigPill = `<span class="entry-signal-pill sig-no-trade">⏳ NO LOCK</span>`;
+        if (sig.lockedDirection === "CALL") {
+          sigPill = `<span class="entry-signal-pill sig-call-locked">🟢 ${sig.lockedLabel}</span>`;
+        } else if (sig.lockedDirection === "PUT") {
+          sigPill = `<span class="entry-signal-pill sig-put-locked">🔴 ${sig.lockedLabel}</span>`;
+        } else if (sig.roomPct >= 55) {
+          sigPill = `<span class="entry-signal-pill sig-wait-scan">🔍 ROOM ${sig.roomPct}%</span>`;
+        }
+
+        const scoreClass = sig.score >= 75 ? "score-a" : sig.score >= 60 ? "score-b" : "score-c";
+        const smcClass = sig.hasFvg ? "badge-fvg" : (sig.smcTag.includes("Bull") ? "badge-smc-bull" : "badge-smc-bear");
+
+        return `
+          <tr data-symbol="${cfg.symbol}" class="${tickClass}">
+            <td>
+              <div class="pair-cell">
+                <div class="pair-badge-icon ${cfg.gold ? "gold" : ""}">${cfg.base}</div>
+                <div>
+                  <div class="fw-bold" style="font-size:0.84rem;">
+                    ${cfg.symbol}
+                    ${cfg.core ? `<span class="mini-tag tag-core">CORE</span>` : ""}
+                    <span class="mini-tag tag-live">${cfg.payout}%</span>
+                  </div>
+                  <div class="text-muted" style="font-size:0.68rem;">Body ${sig.bodyPct}% • RSI ${sig.rsi.toFixed(0)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="mono">
+              <div class="fw-bold" style="font-size:0.81rem;" title="Last Closed Candle Close">${formatPrice(sig.closedClose, cfg.decimals)}</div>
+              <div class="${liveColorClass}" style="font-size:0.68rem;" title="Live Developing Candle Tick">Live: ${formatPrice(livePrice, cfg.decimals)} (${liveDiffText})</div>
+            </td>
+            <td>${biasBadge}</td>
+            <td>
+              <div class="mono fw-bold ${sig.roomPct >= 55 ? "text-cyan" : "text-muted"}" style="font-size:0.78rem;">${sig.roomPct}%</div>
+              <div class="text-muted" style="font-size:0.67rem;">${sig.roomSummary}</div>
+            </td>
+            <td>${sigPill}</td>
+            <td><span class="score-pill ${scoreClass}">${sig.score}</span></td>
+            <td><span class="badge ${smcClass}">${sig.smcTag}</span></td>
+            <td class="text-right">
+              <button class="inspect-btn" data-scan-symbol="${cfg.symbol}">Scan →</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      const allRows = getRowsForCurrentTf();
+      renderKpisAndCounts(allRows);
+      renderTable(getFilteredSortedRows());
+      if (state.selectedSymbol) {
+        updateScanModalContent(state.selectedSymbol);
+      }
+    }
+
+    function openScanModal(symbol) {
+      state.selectedSymbol = symbol;
+      document.getElementById("scanModal").classList.add("open");
+      updateScanModalContent(symbol);
+    }
+
+    function closeScanModal() {
+      state.selectedSymbol = null;
+      document.getElementById("scanModal").classList.remove("open");
+    }
+
+    function updateScanModalContent(symbol) {
+      const cfg = PAIRS_CONFIG.find(p => p.symbol === symbol);
+      const entry = state.marketData[state.tf][symbol];
+      if (!cfg || !entry) return;
+
+      const sig = entry.lockedSignal;
+      const livePrice = entry.liveCandle.close;
+
+      document.getElementById("modalPairTitle").textContent = `${cfg.symbol} — Strict Closed-Candle Scanner`;
+      document.getElementById("modalTfBadge").textContent = state.tf;
+
+      const pill = document.getElementById("modalLockedPill");
+      if (sig.lockedDirection === "CALL") {
+        pill.textContent = "🟢 CALL LOCKED (TILL CLOSE)";
+        pill.className = "entry-signal-pill sig-call-locked";
+      } else if (sig.lockedDirection === "PUT") {
+        pill.textContent = "🔴 PUT LOCKED (TILL CLOSE)";
+        pill.className = "entry-signal-pill sig-put-locked";
+      } else {
+        pill.textContent = "⏳ NO LOCK (TILL NEXT CLOSE)";
+        pill.className = "entry-signal-pill sig-wait-scan";
+      }
+
+      document.getElementById("modalPairSub").textContent =
+        `Closed Close: ${formatPrice(sig.closedClose, cfg.decimals)} • Live Tick: ${formatPrice(livePrice, cfg.decimals)} • Locked at ${sig.lockedAt}`;
+
+      document.getElementById("scanStatusText").textContent =
+        sig.lockedDirection !== "NONE"
+          ? `Strict Lock Active: ${sig.lockedDirection} locked from closed ${state.tf} bar — live ticks will NOT flip this signal.`
+          : `No Lock Active: Closed ${state.tf} bar did not meet strict lock criteria — holds until next bar closes.`;
+
+      document.getElementById("mBodyWickVal").textContent = `Body ${sig.bodyPct}% | Wick ↑${sig.upperWickPct}% ↓${sig.lowerWickPct}%`;
+      document.getElementById("mBodyWickSub").textContent = `Closed Candle Bias: ${sig.closedBias}`;
+
+      document.getElementById("mRoomVal").textContent = sig.roomSummary;
+      document.getElementById("mRoomSub").textContent = `Swing High ${formatPrice(sig.swingHigh, cfg.decimals)} • Low ${formatPrice(sig.swingLow, cfg.decimals)}`;
+
+      document.getElementById("mFilterVal").textContent = `EMA20 ${formatPrice(sig.ema20, cfg.decimals)} • RSI ${sig.rsi.toFixed(1)}`;
+      document.getElementById("mFilterSub").textContent = `SMC Structure: ${sig.smcTag}`;
+
+      document.getElementById("calcExpiry").value = TF_EXPIRY_LABEL[state.tf] || "1 Min";
+      document.getElementById("calcPayout").value = cfg.payout;
+      recalcBinaryProfit();
+
+      const checks = [
+        { name: "1. Closed Body Strength (≥ 55%)", ok: sig.bodyPct >= 55, val: `${sig.bodyPct}%` },
+        { name: "2. 1–2 Candle Room (≥ 50%)", ok: sig.roomPct >= 50, val: `${sig.roomPct}%` },
+        { name: "3. EMA20/50 & RSI Filter", ok: sig.lockedDirection !== "NONE", val: `RSI ${sig.rsi.toFixed(0)}` },
+        { name: "4. Zero Mid-Bar Flip Protection", ok: true, val: "LOCKED TILL CLOSE" }
       ];
 
-      const state = {
-        tf: "1M",
-        filter: "ALL",
-        sort: "LOCKED_FIRST",
-        search: "",
-        live: true,
-        sound: true,
-        tickMs: 2200,
-        minLockScore: 68,
-        selectedSymbol: "EUR/USD",
-        candlesByTf: {},
-        lockedSignals: {},
-        lastFlash: {},
-        journal: []
-      };
+      document.getElementById("modalChecklist").innerHTML = checks.map(c => `
+        <div class="check-row">
+          <span>${c.name}</span>
+          <span class="mono fw-bold ${c.ok ? "text-green" : "text-amber"}">${c.val}</span>
+        </div>
+      `).join("");
 
-      let feedTimer = null;
-      let clockTimer = null;
-      let audioCtx = null;
+      drawCandlestickChart(cfg, entry);
+    }
 
-      function playAlertTone(type) {
-        if (!state.sound) return;
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = type === "CALL" ? 760 : type === "PUT" ? 500 : 640;
-          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.18);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.19);
-        } catch (_) {}
+    function drawCandlestickChart(cfg, entry) {
+      const canvas = document.getElementById("scannerCanvas");
+      const wrap = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const width = wrap.clientWidth || 640;
+      const height = wrap.clientHeight || 295;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const closedSlice = entry.candles.slice(-26);
+      const allBars = [...closedSlice, entry.liveCandle];
+
+      let minP = Infinity, maxP = -Infinity;
+      allBars.forEach(b => {
+        if (b.low < minP) minP = b.low;
+        if (b.high > maxP) maxP = b.high;
+      });
+      const pad = Math.max((maxP - minP) * 0.14, cfg.pip * 4);
+      minP -= pad;
+      maxP += pad;
+
+      const leftPad = 14, rightPad = 76, topPad = 18, bottomPad = 24;
+      const chartW = width - leftPad - rightPad;
+      const chartH = height - topPad - bottomPad;
+      const priceToY = p => topPad + ((maxP - p) / (maxP - minP)) * chartH;
+
+      ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = topPad + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(leftPad, y);
+        ctx.lineTo(leftPad + chartW, y);
+        ctx.stroke();
+
+        const pVal = maxP - (i / 4) * (maxP - minP);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "10px monospace";
+        ctx.fillText(formatPrice(pVal, cfg.decimals), leftPad + chartW + 6, y + 3);
       }
 
-      function showToast(msg) {
-        const el = document.getElementById("toastBanner");
-        document.getElementById("toastMessage").textContent = msg;
-        el.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
-      }
+      const closedCloseY = priceToY(entry.lockedSignal.closedClose);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(leftPad, closedCloseY);
+      ctx.lineTo(leftPad + chartW, closedCloseY);
+      ctx.stroke();
+      ctx.restore();
 
-      function generateInitialCandles(pair, tf, count = 48) {
-        const scale = TF_META[tf].volScale;
-        const candles = [];
-        let bias = ((pair.symbol.charCodeAt(0) + tf.charCodeAt(0)) % 3 - 1) * 0.15 * pair.step * scale;
-        let price = pair.price * (1 + (((pair.symbol.charCodeAt(1) + tf.length) % 5) - 2) * 0.0012);
+      const slotW = chartW / allBars.length;
+      const candleW = Math.max(4, Math.min(14, slotW * 0.62));
 
-        for (let i = 0; i < count; i++) {
-          if (i % 10 === 0) {
-            bias = (Math.random() - 0.46) * 0.36 * pair.step * scale;
-          }
-          const open = price;
-          const bodyMove = (Math.random() - 0.47) * pair.step * 2.5 * scale + bias;
-          const close = Math.max(pair.step * 10, open + bodyMove);
-          const upperWick = Math.random() * pair.step * 1.1 * scale;
-          const lowerWick = Math.random() * pair.step * 1.1 * scale;
-          const high = Math.max(open, close) + upperWick;
-          const low = Math.max(pair.step * 5, Math.min(open, close) - lowerWick);
-          candles.push({ open, high, low, close });
-          price = close;
-        }
-        return candles;
-      }
+      allBars.forEach((b, idx) => {
+        const xCenter = leftPad + idx * slotW + slotW / 2;
+        const isLive = idx === allBars.length - 1;
+        const bull = b.close >= b.open;
 
-      function initAllData() {
-        TIMEFRAMES.forEach((tf) => {
-          state.candlesByTf[tf] = {};
-          PAIRS_CONFIG.forEach((p) => {
-            state.candlesByTf[tf][p.symbol] = generateInitialCandles(p, tf, 48);
-          });
-        });
-        recomputeAllAnalysis(true);
-      }
+        const openY = priceToY(b.open);
+        const closeY = priceToY(b.close);
+        const highY = priceToY(b.high);
+        const lowY = priceToY(b.low);
 
-      function calcEMA(values, period) {
-        if (!values.length) return [];
-        const k = 2 / (period + 1);
-        const ema = [values[0]];
-        for (let i = 1; i < values.length; i++) {
-          ema.push(values[i] * k + ema[i - 1] * (1 - k));
-        }
-        return ema;
-      }
+        const color = bull ? "#10b981" : "#f43f5e";
 
-      function calcRSI(closes, period = 14) {
-        if (closes.length <= period) return 50;
-        let gains = 0;
-        let losses = 0;
-        for (let i = closes.length - period; i < closes.length; i++) {
-          const diff = closes[i] - closes[i - 1];
-          if (diff >= 0) gains += diff;
-          else losses += Math.abs(diff);
-        }
-        if (losses === 0) return 70;
-        const rs = (gains / period) / (losses / period);
-        return Math.round(100 - 100 / (1 + rs));
-      }
+        ctx.strokeStyle = isLive ? "#fbbf24" : color;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(xCenter, highY);
+        ctx.lineTo(xCenter, lowY);
+        ctx.stroke();
 
-      function analyzePairOnTf(pair, tf, allowAutoLock = true, forceLockEvenIfSoft = false) {
-        const candles = state.candlesByTf[tf][pair.symbol];
-        const closes = candles.map((c) => c.close);
-        const last = candles[candles.length - 1];
-        const prev = candles[candles.length - 2] || last;
-        const price = last.close;
+        const bodyTop = Math.min(openY, closeY);
+        const bodyH = Math.max(2, Math.abs(closeY - openY));
 
-        const ema9Arr = calcEMA(closes, 9);
-        const ema21Arr = calcEMA(closes, 21);
-        const ema9 = ema9Arr[ema9Arr.length - 1];
-        const ema21 = ema21Arr[ema21Arr.length - 1];
-        const prevEma9 = ema9Arr[ema9Arr.length - 2] || ema9;
-        const emaSlopeBull = ema9 > prevEma9;
-        const emaSlopeBear = ema9 < prevEma9;
-        const rsi = calcRSI(closes, 14);
-
-        const recent = candles.slice(-14);
-        const avgRange = Math.max(
-          pair.step * 0.8,
-          recent.reduce((acc, c) => acc + Math.max(pair.step * 0.2, c.high - c.low), 0) / recent.length
-        );
-        const targetTwoCandleMove = avgRange * 1.85;
-
-        const lookback = candles.slice(-22, -1);
-        let upObstacle = price + avgRange * 2.4;
-        let downObstacle = Math.max(0, price - avgRange * 2.4);
-
-        const swingHighs = lookback.map((c) => c.high).filter((h) => h > price + avgRange * 0.25);
-        const swingLows = lookback.map((c) => c.low).filter((l) => l < price - avgRange * 0.25);
-        if (swingHighs.length) upObstacle = Math.min(...swingHighs);
-        if (swingLows.length) downObstacle = Math.max(...swingLows);
-
-        const upRoom = Math.max(0, upObstacle - price);
-        const downRoom = Math.max(0, price - downObstacle);
-        const upRoomPct = Math.min(100, Math.round((upRoom / targetTwoCandleMove) * 100));
-        const downRoomPct = Math.min(100, Math.round((downRoom / targetTwoCandleMove) * 100));
-
-        const body = Math.abs(last.close - last.open);
-        const totalRange = Math.max(pair.step * 0.05, last.high - last.low);
-        const bodyRatio = Math.min(1, body / totalRange);
-        const strongBody = bodyRatio >= 0.42;
-
-        let streak = 0;
-        const lastDir = last.close >= last.open ? 1 : -1;
-        for (let i = candles.length - 1; i >= 0; i--) {
-          const d = candles[i].close >= candles[i].open ? 1 : -1;
-          if (d === lastDir) streak++;
-          else break;
-        }
-        const streakOk = streak <= 3;
-
-        const c3 = candles[candles.length - 3] || prev;
-        const c1 = last;
-        let smcLabel = "SMC RANGE";
-        let smcClass = "badge-neutral";
-        let hasObFvg = false;
-        if (c1.low > c3.high) {
-          smcLabel = "BULL FVG + OB";
-          smcClass = "badge-smc-bull";
-          hasObFvg = true;
-        } else if (c1.high < c3.low) {
-          smcLabel = "BEAR FVG + OB";
-          smcClass = "badge-smc-bear";
-          hasObFvg = true;
-        } else if (ema9 > ema21 && last.close > prev.high) {
-          smcLabel = "BOS BULL OB";
-          smcClass = "badge-smc-bull";
-          hasObFvg = true;
-        } else if (ema9 < ema21 && last.close < prev.low) {
-          smcLabel = "BOS BEAR OB";
-          smcClass = "badge-smc-bear";
-          hasObFvg = true;
-        }
-
-        const bullScoreBias = (ema9 >= ema21 ? 2 : 0) + (emaSlopeBull ? 2 : 0) + (last.close >= last.open ? 1.5 : 0) + (upRoomPct >= downRoomPct ? 1.5 : 0);
-        const bearScoreBias = (ema9 <= ema21 ? 2 : 0) + (emaSlopeBear ? 2 : 0) + (last.close <= last.open ? 1.5 : 0) + (downRoomPct > upRoomPct ? 1.5 : 0);
-        let candidateDir = bullScoreBias >= bearScoreBias ? "CALL" : "PUT";
-        if (rsi > 76) candidateDir = "PUT";
-        else if (rsi < 24) candidateDir = "CALL";
-
-        const roomPct = candidateDir === "CALL" ? upRoomPct : downRoomPct;
-        const roomOk = roomPct >= 52;
-        const emaOk = candidateDir === "CALL" ? (ema9 >= ema21 * 0.9992 && emaSlopeBull) : (ema9 <= ema21 * 1.0008 && emaSlopeBear);
-        const rsiOk = candidateDir === "CALL" ? rsi < 75 : rsi > 25;
-
-        const ptsTrend = emaOk ? 28 : (candidateDir === "CALL" ? (ema9 > ema21 ? 18 : 10) : (ema9 < ema21 ? 18 : 10));
-        const ptsRoom = Math.min(28, Math.round((roomPct / 100) * 28));
-        const ptsBody = (strongBody ? 16 : 7) + (streakOk ? 8 : 1);
-        const ptsRsiFvg = (rsiOk ? 12 : 3) + (hasObFvg ? 8 : 3);
-        const score = Math.min(99, Math.max(42, ptsTrend + ptsRoom + ptsBody + ptsRsiFvg));
-
-        const callPressure = Math.min(88, Math.max(12, Math.round(50 + (bullScoreBias - bearScoreBias) * 7 + (rsi - 50) * 0.35)));
-        const sellPressure = 100 - callPressure;
-
-        let trendLabel = "NEUTRAL";
-        let trendClass = "badge-neutral";
-        if (ema9 > ema21 && rsi >= 52) {
-          trendLabel = "STRONG BUY";
-          trendClass = "badge-strong-buy";
-        } else if (ema9 < ema21 && rsi <= 48) {
-          trendLabel = "STRONG SELL";
-          trendClass = "badge-strong-sell";
-        } else if (ema9 > ema21) {
-          trendLabel = "BULLISH";
-          trendClass = "badge-smc-bull";
-        } else if (ema9 < ema21) {
-          trendLabel = "BEARISH";
-          trendClass = "badge-smc-bear";
-        }
-
-        const lockKey = `${tf}:${pair.symbol}`;
-        let locked = state.lockedSignals[lockKey] || null;
-
-        const qualifiesLock = score >= state.minLockScore && roomOk && strongBody && streakOk && rsiOk;
-        if (!locked && ((allowAutoLock && qualifiesLock) || forceLockEvenIfSoft)) {
-          locked = {
-            dir: candidateDir,
-            score,
-            roomPct,
-            tf,
-            forced: forceLockEvenIfSoft && !qualifiesLock,
-            lockedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-            reason: `${candidateDir} scanned & locked on ${tf} (${roomPct}% 1–2c room, RSI ${rsi})`
-          };
-          state.lockedSignals[lockKey] = locked;
-        }
-
-        let signalState = "WAIT";
-        let signalText = "🔍 SCAN / WAIT";
-        let signalClass = "sig-wait-scan";
-
-        if (locked) {
-          signalState = locked.dir;
-          signalText = locked.dir === "CALL" ? "🟢 CALL 🔒" : "🔴 PUT 🔒";
-          signalClass = locked.dir === "CALL" ? "sig-call-locked" : "sig-put-locked";
-        } else if (score < 52 || !streakOk) {
-          signalState = "NO_TRADE";
-          signalText = streak > 3 ? "⏸ STREAK GUARD" : "⚪ NO SETUP";
-          signalClass = "sig-no-trade";
-        }
-
-        return {
-          ...pair,
-          tf,
-          price,
-          ema9,
-          ema21,
-          rsi,
-          roomPct,
-          roomOk,
-          upRoomPct,
-          downRoomPct,
-          bodyRatio: Math.round(bodyRatio * 100),
-          strongBody,
-          streak,
-          streakOk,
-          emaOk,
-          rsiOk,
-          hasObFvg,
-          smcLabel,
-          smcClass,
-          trendLabel,
-          trendClass,
-          candidateDir,
-          score,
-          callPressure,
-          sellPressure,
-          locked,
-          signalState,
-          signalText,
-          signalClass,
-          breakdown: [
-            { label: "1–2 Candle Swing/FVG Room", ok: roomOk, pts: `+${ptsRoom} / 28`, detail: `${roomPct}% space (${candidateDir})` },
-            { label: "EMA Alignment & Slope", ok: emaOk, pts: `+${ptsTrend} / 28`, detail: emaOk ? "Aligned & sloped" : "Flat / mixed" },
-            { label: "Candle Body & Streak Guard", ok: strongBody && streakOk, pts: `+${ptsBody} / 24`, detail: `Body ${Math.round(bodyRatio * 100)}% • Streak ${streak}` },
-            { label: "RSI Guard & SMC/FVG", ok: rsiOk && hasObFvg, pts: `+${ptsRsiFvg} / 20`, detail: `RSI ${rsi} • ${smcLabel}` }
-          ]
-        };
-      }
-
-      let latestRows = [];
-
-      function recomputeAllAnalysis(allowAutoLock = true) {
-        latestRows = PAIRS_CONFIG.map((p) => analyzePairOnTf(p, state.tf, allowAutoLock, false));
-      }
-
-      function formatPrice(val, digits) {
-        return Number(val).toFixed(digits);
-      }
-
-      function renderHeaderSessions() {
-        const now = new Date();
-        const utcH = now.getUTCHours();
-        const utcM = String(now.getUTCMinutes()).padStart(2, "0");
-        const utcS = String(now.getUTCSeconds()).padStart(2, "0");
-
-        const istTotalMins = (utcH * 60 + now.getUTCMinutes() + 330) % 1440;
-        const istH = String(Math.floor(istTotalMins / 60)).padStart(2, "0");
-        const istM = String(istTotalMins % 60).padStart(2, "0");
-
-        document.getElementById("liveClock").textContent = `UTC ${String(utcH).padStart(2, "0")}:${utcM}:${utcS} | IST ${istH}:${istM}`;
-
-        const asianActive = utcH >= 0 && utcH < 9;
-        const londonActive = utcH >= 7 && utcH < 16;
-        const nyActive = utcH >= 12 && utcH < 21;
-        const overlap = londonActive && nyActive;
-
-        document.getElementById("sessAsian").classList.toggle("active", asianActive);
-        document.getElementById("sessLondon").classList.toggle("active", londonActive);
-        document.getElementById("sessNewYork").classList.toggle("active", nyActive);
-        document.getElementById("sessOverlap").style.display = overlap ? "inline-flex" : "none";
-
-        const activeNames = [];
-        if (asianActive) activeNames.push("Asian");
-        if (londonActive) activeNames.push("London");
-        if (nyActive) activeNames.push("NY");
-        document.getElementById("kpiSessionState").textContent = overlap
-          ? "LDN/NY Overlap"
-          : activeNames.length ? `${activeNames.join("/")} Session` : "Off-Peak";
-      }
-
-      function renderKpisAndCounts() {
-        const lockedList = latestRows.filter((r) => !!r.locked);
-        const contList = latestRows.filter((r) => r.roomOk);
-        const aPlusList = latestRows.filter((r) => r.score >= 75);
-        const fvgList = latestRows.filter((r) => r.hasObFvg);
-
-        document.getElementById("kpiLockedCount").textContent = String(lockedList.length);
-        if (lockedList.length > 0) {
-          const topLock = lockedList[0];
-          document.getElementById("kpiLockedPair").textContent = `${topLock.symbol} • ${topLock.locked.dir}`;
-          document.getElementById("kpiLockedSub").textContent = `${topLock.roomPct}% 1–2c Room • ${TF_META[state.tf].expiry}`;
-          document.getElementById("kpiLockedBadge").textContent = `${lockedList.length} LOCKED`;
-          document.getElementById("kpiLockedBadge").className = "badge badge-strong-buy";
+        if (isLive) {
+          ctx.fillStyle = "rgba(245, 158, 11, 0.25)";
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(xCenter - candleW / 2, bodyTop, candleW, bodyH);
+          ctx.strokeRect(xCenter - candleW / 2, bodyTop, candleW, bodyH);
         } else {
-          const bestCand = [...latestRows].sort((a, b) => b.score - a.score)[0];
-          document.getElementById("kpiLockedPair").textContent = bestCand ? `${bestCand.symbol} (${bestCand.score})` : "Monitoring";
-          document.getElementById("kpiLockedSub").textContent = `Tap pair & Scan to lock signal`;
-          document.getElementById("kpiLockedBadge").textContent = "WATCHING";
-          document.getElementById("kpiLockedBadge").className = "badge badge-neutral";
-        }
-
-        const bestCont = [...latestRows].sort((a, b) => b.roomPct - a.roomPct)[0];
-        if (bestCont) {
-          document.getElementById("kpiContPair").textContent = `${bestCont.symbol} (${bestCont.candidateDir})`;
-          document.getElementById("kpiContDesc").textContent = `${bestCont.smcLabel} • Body ${bestCont.bodyRatio}%`;
-          document.getElementById("kpiContPct").textContent = `${bestCont.roomPct}%`;
-        }
-
-        const tfInfo = TF_META[state.tf];
-        document.getElementById("kpiExpiryTfBadge").textContent = `${state.tf} CHART`;
-        document.getElementById("kpiExpiryVal").textContent = tfInfo.expiry;
-        document.getElementById("kpiExpiryHint").textContent = `Matches ${tfInfo.candlesHint}`;
-        document.getElementById("kpiPayoutEst").textContent = `${tfInfo.payout}% Payout`;
-
-        const avgBuy = Math.round(latestRows.reduce((s, r) => s + r.callPressure, 0) / latestRows.length);
-        const avgSell = 100 - avgBuy;
-        document.getElementById("kpiFlowBuy").textContent = `${avgBuy}%`;
-        document.getElementById("kpiFlowSell").textContent = `${avgSell}%`;
-        document.getElementById("kpiFlowBuyBar").style.width = `${avgBuy}%`;
-        document.getElementById("kpiFlowSellBar").style.width = `${avgSell}%`;
-        const flowBadge = document.getElementById("kpiFlowBadge");
-        if (avgBuy >= 55) {
-          flowBadge.textContent = "CALL BIAS";
-          flowBadge.className = "badge badge-strong-buy";
-        } else if (avgSell >= 55) {
-          flowBadge.textContent = "PUT BIAS";
-          flowBadge.className = "badge badge-strong-sell";
-        } else {
-          flowBadge.textContent = "BALANCED";
-          flowBadge.className = "badge badge-neutral";
-        }
-
-        document.getElementById("cntAll").textContent = `(${latestRows.length})`;
-        document.getElementById("cntLocked").textContent = `(${lockedList.length})`;
-        document.getElementById("cntCont").textContent = `(${contList.length})`;
-        document.getElementById("cntAPlus").textContent = `(${aPlusList.length})`;
-        document.getElementById("cntFvg").textContent = `(${fvgList.length})`;
-        document.getElementById("activeTfLabel").textContent = state.tf;
-        document.getElementById("journalCountBadge").textContent = `(${state.journal.length})`;
-      }
-
-      function getFilteredSortedRows() {
-        const q = state.search.trim().toLowerCase();
-        let rows = latestRows.filter((r) => {
-          if (q && !r.symbol.toLowerCase().includes(q) && !r.smcLabel.toLowerCase().includes(q)) return false;
-          if (state.filter === "LOCKED_ONLY") return !!r.locked;
-          if (state.filter === "CONTINUATION_OK") return r.roomOk;
-          if (state.filter === "A_PLUS") return r.score >= 75;
-          if (state.filter === "OB_FVG") return r.hasObFvg;
-          return true;
-        });
-
-        rows.sort((a, b) => {
-          if (state.sort === "LOCKED_FIRST") {
-            const la = a.locked ? 1 : 0;
-            const lb = b.locked ? 1 : 0;
-            if (lb !== la) return lb - la;
-            return b.score - a.score;
-          }
-          if (state.sort === "CONT_DESC") return b.roomPct - a.roomPct;
-          if (state.sort === "SCORE_DESC") return b.score - a.score;
-          if (state.sort === "BUY_DESC") return b.callPressure - a.callPressure;
-          if (state.sort === "SELL_DESC") return b.sellPressure - a.sellPressure;
-          return 0;
-        });
-
-        return rows;
-      }
-
-      function renderTable() {
-        const tbody = document.getElementById("scannerTableBody");
-        const rows = getFilteredSortedRows();
-
-        if (!rows.length) {
-          tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted" style="padding:26px;">No pairs match this filter on ${state.tf}. Try "All Pairs" or clear search.</td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = rows.map((r) => {
-          const flashClass = state.lastFlash[`${r.tf}:${r.symbol}`] === "up"
-            ? "tick-up"
-            : state.lastFlash[`${r.tf}:${r.symbol}`] === "down"
-              ? "tick-down"
-              : "";
-
-          const scoreClass = r.score >= 75 ? "score-a" : r.score >= 60 ? "score-b" : "score-c";
-          const roomColor = r.roomOk ? "text-green" : "text-amber";
-
-          return `
-            <tr data-symbol="${r.symbol}" class="${flashClass}">
-              <td>
-                <div class="pair-cell">
-                  <div class="pair-badge-icon ${r.gold ? "gold" : ""}">${r.code}</div>
-                  <div>
-                    <div class="fw-bold" style="font-size:0.84rem;">
-                      ${r.symbol}
-                      <span class="mini-tag ${r.tag === "CORE" ? "tag-core" : "tag-live"}">${r.tag}</span>
-                    </div>
-                    <div class="text-muted" style="font-size:0.68rem;">Body ${r.bodyRatio}% • Streak ${r.streak}</div>
-                  </div>
-                </div>
-              </td>
-              <td class="mono fw-bold" style="font-size:0.82rem;">${formatPrice(r.price, r.digits)}</td>
-              <td>
-                <div class="mono fw-bold ${roomColor}" style="font-size:0.8rem;">${r.roomPct}% (${r.candidateDir})</div>
-                <div class="text-muted" style="font-size:0.67rem;">${r.roomOk ? "1–2 Candle Space OK" : "Tight Obstacle"}</div>
-              </td>
-              <td><span class="entry-signal-pill ${r.signalClass}">${r.signalText}</span></td>
-              <td>
-                <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
-                  <span class="badge ${r.trendClass}">${r.trendLabel}</span>
-                  <span class="mono text-muted" style="font-size:0.67rem;">RSI ${r.rsi}</span>
-                </div>
-              </td>
-              <td><span class="badge ${r.smcClass}">${r.smcLabel}</span></td>
-              <td class="text-center"><span class="score-pill ${scoreClass}">${r.score}</span></td>
-              <td class="text-right"><button type="button" class="inspect-btn" data-scan-symbol="${r.symbol}">🔍 Deep Scan</button></td>
-            </tr>
-          `;
-        }).join("");
-      }
-
-      function drawCandleChart(row) {
-        const canvas = document.getElementById("candleChartCanvas");
-        if (!canvas || !canvas.parentElement) return;
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(200, Math.floor(rect.height * dpr));
-
-        const ctx = canvas.getContext("2d");
-        ctx.save();
-        ctx.scale(dpr, dpr);
-
-        const w = rect.width;
-        const h = rect.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const candles = state.candlesByTf[row.tf][row.symbol].slice(-36);
-        const closes = candles.map((c) => c.close);
-        const ema9Arr = calcEMA(closes, 9);
-        const ema21Arr = calcEMA(closes, 21);
-
-        let minP = Infinity;
-        let maxP = -Infinity;
-        candles.forEach((c) => {
-          if (c.low < minP) minP = c.low;
-          if (c.high > maxP) maxP = c.high;
-        });
-        const pad = Math.max(row.step * 0.6, (maxP - minP) * 0.14);
-        minP -= pad;
-        maxP += pad;
-        const span = Math.max(1e-6, maxP - minP);
-
-        const chartW = w - 68;
-        const chartH = h - 32;
-        const topPad = 14;
-        const leftPad = 12;
-
-        const yFor = (p) => topPad + ((maxP - p) / span) * chartH;
-
-        ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
-        ctx.lineWidth = 1;
-        ctx.font = "10px ui-monospace, monospace";
-        ctx.fillStyle = "#64748b";
-        for (let i = 0; i <= 4; i++) {
-          const y = topPad + (i / 4) * chartH;
-          ctx.beginPath();
-          ctx.moveTo(leftPad, y);
-          ctx.lineTo(leftPad + chartW, y);
-          ctx.stroke();
-
-          const priceVal = maxP - (i / 4) * span;
-          ctx.fillText(formatPrice(priceVal, row.digits), leftPad + chartW + 6, y + 3);
-        }
-
-        const slotW = chartW / candles.length;
-        const candleW = Math.max(4, Math.min(13, slotW * 0.62));
-
-        candles.forEach((c, idx) => {
-          const cx = leftPad + idx * slotW + slotW / 2;
-          const isBull = c.close >= c.open;
-          const color = isBull ? "#34d399" : "#fb7185";
-
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.3;
-          ctx.beginPath();
-          ctx.moveTo(cx, yFor(c.high));
-          ctx.lineTo(cx, yFor(c.low));
-          ctx.stroke();
-
-          const yOpen = yFor(c.open);
-          const yClose = yFor(c.close);
-          const bodyTop = Math.min(yOpen, yClose);
-          const bodyH = Math.max(2, Math.abs(yClose - yOpen));
           ctx.fillStyle = color;
-          ctx.fillRect(cx - candleW / 2, bodyTop, candleW, bodyH);
-        });
+          ctx.fillRect(xCenter - candleW / 2, bodyTop, candleW, bodyH);
+        }
+      });
 
-        ctx.strokeStyle = "#22d3ee";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ema9Arr.forEach((val, idx) => {
-          const x = leftPad + idx * slotW + slotW / 2;
-          const y = yFor(val);
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText("LIVE BAR", leftPad + chartW - 46, topPad + 10);
+    }
 
-        ctx.strokeStyle = "#fbbf24";
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ema21Arr.forEach((val, idx) => {
-          const x = leftPad + idx * slotW + slotW / 2;
-          const y = yFor(val);
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
+    function recalcBinaryProfit() {
+      const stake = Math.max(0, parseFloat(document.getElementById("calcStake").value) || 0);
+      const payout = Math.max(0, parseFloat(document.getElementById("calcPayout").value) || 0);
+      document.getElementById("calcProfit").value = `+$${((stake * payout) / 100).toFixed(2)}`;
+    }
 
-        const dirSign = (row.locked ? row.locked.dir : row.candidateDir) === "CALL" ? 1 : -1;
-        const projPrice = row.price + dirSign * (row.roomPct / 100) * row.step * 2.2 * TF_META[row.tf].volScale;
-        const yNow = yFor(row.price);
-        const yProj = yFor(projPrice);
-        const xEnd = leftPad + chartW;
+    function logCurrentLockedSignal() {
+      const symbol = state.selectedSymbol;
+      if (!symbol) return;
+      const entry = state.marketData[state.tf][symbol];
+      const sig = entry.lockedSignal;
+      const dirText = sig.lockedDirection !== "NONE" ? sig.lockedDirection : "NO LOCK";
 
-        ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = dirSign > 0 ? "#34d399" : "#fb7185";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(xEnd - slotW / 2, yNow);
-        ctx.lineTo(xEnd + 4, yProj);
-        ctx.stroke();
-        ctx.restore();
+      state.journal.unshift({
+        time: new Date().toLocaleTimeString([], { hour12: false }),
+        tf: state.tf,
+        symbol,
+        direction: dirText,
+        score: sig.score,
+        room: sig.roomSummary
+      });
 
-        ctx.restore();
+      document.getElementById("journalCountBadge").textContent = `(${state.journal.length})`;
+      showToast(`Logged ${symbol} (${state.tf}) — ${dirText}`);
+    }
+
+    function renderJournal() {
+      const body = document.getElementById("journalBody");
+      if (!state.journal.length) {
+        body.innerHTML = `<div class="text-center text-muted" style="padding:24px;">No logged signals yet. Open any pair and click <strong>+ Log Locked Signal</strong>.</div>`;
+        return;
       }
-
-      function updateCalcOutputs() {
-        const amt = Math.max(0, parseFloat(document.getElementById("calcAmountInput").value) || 0);
-        const pay = Math.max(0, parseFloat(document.getElementById("calcPayoutInput").value) || 0);
-        const profit = (amt * pay) / 100;
-        document.getElementById("calcProfitOut").textContent = `+$${profit.toFixed(2)}`;
-        document.getElementById("calcExpiryOut").textContent = TF_META[state.tf].expiry;
-      }
-
-      function renderScanModal(runSweep = false, customNotice = "") {
-        const row = latestRows.find((r) => r.symbol === state.selectedSymbol) || latestRows[0];
-        if (!row) return;
-
-        const activeDir = row.locked ? row.locked.dir : row.candidateDir;
-        document.getElementById("modalPairTitle").textContent = row.symbol;
-        document.getElementById("modalTfBadge").textContent = `${row.tf} • ${TF_META[row.tf].expiry}`;
-
-        const pill = document.getElementById("modalLockedPill");
-        pill.className = `entry-signal-pill ${row.signalClass}`;
-        pill.textContent = row.signalText;
-
-        document.getElementById("modalPriceLine").textContent =
-          `Live: ${formatPrice(row.price, row.digits)} | EMA9: ${formatPrice(row.ema9, row.digits)} | EMA21: ${formatPrice(row.ema21, row.digits)} | RSI: ${row.rsi}`;
-
-        document.getElementById("modalScoreSummary").textContent = `Confluence Score: ${row.score} / 100`;
-
-        const roomTile = document.getElementById("mRoomVal");
-        roomTile.textContent = `${row.roomPct}% Space (${activeDir})`;
-        roomTile.className = `metric-tile-val ${row.roomOk ? "text-green" : "text-amber"}`;
-        document.getElementById("mRoomSub").textContent = row.roomOk
-          ? `Clear 1–2 candle path (${TF_META[row.tf].candlesHint})`
-          : "Nearby swing/FVG level limits 1–2 candle move";
-
-        const bodyTile = document.getElementById("mBodyVal");
-        bodyTile.textContent = `Body ${row.bodyRatio}% • Streak ${row.streak}`;
-        bodyTile.className = `metric-tile-val ${row.strongBody && row.streakOk ? "text-green" : "text-amber"}`;
-        document.getElementById("mBodySub").textContent = !row.streakOk
-          ? "4+ candle streak — pullback risk higher"
-          : row.strongBody ? "Clean momentum candle body" : "Wick-heavy candle — wait for clean body";
-
-        const emaTile = document.getElementById("mEmaRsiVal");
-        emaTile.textContent = `RSI ${row.rsi} • ${row.emaOk ? "EMA Aligned" : "Check EMA"}`;
-        emaTile.className = `metric-tile-val ${row.emaOk && row.rsiOk ? "text-cyan" : "text-amber"}`;
-        document.getElementById("mEmaRsiSub").textContent = row.rsiOk
-          ? `${row.smcLabel} active`
-          : "Extreme RSI zone — avoid chasing late";
-
-        document.getElementById("modalChecklist").innerHTML = row.breakdown.map((b) => `
-          <div class="check-row">
-            <div>
-              <div class="fw-bold" style="font-size:0.75rem;">${b.ok ? "✅" : "⚠️"} ${b.label}</div>
-              <div class="text-muted" style="font-size:0.68rem;">${b.detail}</div>
-            </div>
-            <span class="mono fw-bold ${b.ok ? "text-green" : "text-amber"}">${b.pts}</span>
+      body.innerHTML = state.journal.map(item => `
+        <div class="check-row">
+          <div>
+            <strong class="mono">${item.symbol}</strong>
+            <span class="badge badge-neutral" style="margin-left:6px;">${item.tf}</span>
+            <span class="text-muted mono" style="font-size:0.7rem; margin-left:6px;">${item.time}</span>
+            <div class="text-muted" style="font-size:0.71rem; margin-top:2px;">Room: ${item.room} • Score: ${item.score}</div>
           </div>
-        `).join("");
+          <span class="entry-signal-pill ${item.direction === "CALL" ? "sig-call-locked" : item.direction === "PUT" ? "sig-put-locked" : "sig-no-trade"}">${item.direction}</span>
+        </div>
+      `).join("");
+    }
 
-        updateCalcOutputs();
+    function updateClockAndSessions() {
+      const now = new Date();
+      const utcH = now.getUTCHours();
+      const utcStr = now.toISOString().substr(11, 8);
+      const istStr = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false }).slice(0, 5);
+      document.getElementById("liveClock").textContent = `UTC ${utcStr} | IST ${istStr}`;
 
-        const beam = document.getElementById("modalScanBeam");
-        const bar = document.getElementById("modalProgressBar");
-        const statusEl = document.getElementById("modalScanStatusText");
+      const asianActive = utcH >= 0 && utcH < 9;
+      const londonActive = utcH >= 8 && utcH < 17;
+      const nyActive = utcH >= 13 && utcH < 22;
+      const overlap = londonActive && nyActive;
 
-        const doneMsg = customNotice || (row.locked
-          ? `Locked ${row.locked.dir} Signal on ${row.symbol} (${row.tf}) • Locked at ${row.locked.lockedAt}`
-          : `Live Scan on ${row.symbol} (${row.tf}) • Signal: ${row.candidateDir} (Score ${row.score})`);
+      document.getElementById("sessAsian").classList.toggle("active", asianActive);
+      document.getElementById("sessLondon").classList.toggle("active", londonActive);
+      document.getElementById("sessNewYork").classList.toggle("active", nyActive);
+      document.getElementById("sessOverlap").style.display = overlap ? "inline-flex" : "none";
 
-        if (runSweep) {
-          beam.style.display = "block";
-          bar.style.width = "50%";
-          statusEl.textContent = `Scanning ${row.symbol} (${row.tf}) for 1–2 candle continuation & signal...`;
-          setTimeout(() => {
-            bar.style.width = "100%";
-            beam.style.display = "none";
-            statusEl.textContent = doneMsg;
-            drawCandleChart(row);
-          }, 260);
-        } else {
-          beam.style.display = "none";
-          bar.style.width = "100%";
-          statusEl.textContent = doneMsg;
-          drawCandleChart(row);
-        }
-      }
+      const epochSec = Math.floor(now.getTime() / 1000);
+      const tfSec = TF_SECONDS[state.tf] || 60;
+      const rem = tfSec - (epochSec % tfSec);
+      const remFormatted = rem === tfSec ? 0 : rem;
 
-      function openScanModal(symbol) {
-        state.selectedSymbol = symbol;
-        document.getElementById("scanModal").classList.add("open");
-        renderScanModal(true);
-      }
+      const cdText = document.getElementById("barCountdownText");
+      if (cdText) cdText.textContent = `${remFormatted}s`;
+      const mTimer = document.getElementById("modalBarTimerBadge");
+      if (mTimer) mTimer.textContent = `Next Close: ${remFormatted}s`;
 
-      function renderJournalModal() {
-        const body = document.getElementById("journalModalBody");
-        if (!state.journal.length) {
-          body.innerHTML = `<div class="text-center text-muted" style="padding:28px;">No signals logged yet. Open any pair's Deep Scan modal and click <strong>➕ Log Signal</strong>.</div>`;
-          return;
-        }
-        body.innerHTML = state.journal.map((item, idx) => `
-          <div class="panel-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div>
-              <div class="fw-bold">${item.symbol} • <span class="${item.dir === "CALL" ? "text-green" : "text-red"}">${item.dir}</span> <span class="badge badge-neutral">${item.tf}</span></div>
-              <div class="text-muted mono" style="font-size:0.71rem;">Entry: ${item.price} • Expiry: ${item.expiry} • Score: ${item.score} • ${item.time}</div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn-control" data-journal-status="${idx}:WIN" style="border-color:var(--emerald-border); color:var(--emerald-bright);">${item.result === "WIN" ? "✓ WIN" : "Mark WIN"}</button>
-              <button type="button" class="btn-control" data-journal-status="${idx}:LOSS" style="border-color:var(--rose-border); color:var(--rose-bright);">${item.result === "LOSS" ? "✕ LOSS" : "Mark LOSS"}</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      function stepMarketTick(forceNewCandle = false) {
-        const prevLockedCount = Object.keys(state.lockedSignals).length;
-
-        TIMEFRAMES.forEach((tf) => {
-          const scale = TF_META[tf].volScale;
-          PAIRS_CONFIG.forEach((p) => {
-            const arr = state.candlesByTf[tf][p.symbol];
-            const last = arr[arr.length - 1];
-            const delta = (Math.random() - 0.485) * p.step * 0.65 * scale;
-
-            if (forceNewCandle) {
-              const nextOpen = last.close;
-              const nextClose = Math.max(p.step * 10, nextOpen + delta * 1.9);
-              const nextHigh = Math.max(nextOpen, nextClose) + Math.random() * p.step * 0.85 * scale;
-              const nextLow = Math.max(p.step * 5, Math.min(nextOpen, nextClose) - Math.random() * p.step * 0.85 * scale);
-              arr.push({ open: nextOpen, high: nextHigh, low: nextLow, close: nextClose });
-              if (arr.length > 80) arr.shift();
-              p.price = nextClose;
-            } else {
-              const nextClose = Math.max(p.step * 10, last.close + delta);
-              last.close = nextClose;
-              if (nextClose > last.high) last.high = nextClose;
-              if (nextClose < last.low) last.low = nextClose;
-              p.price = nextClose;
-            }
-
-            if (tf === state.tf) {
-              state.lastFlash[`${tf}:${p.symbol}`] = delta >= 0 ? "up" : "down";
-            }
-          });
-        });
-
-        recomputeAllAnalysis(true);
-
-        const newLockedCount = Object.keys(state.lockedSignals).length;
-        if (newLockedCount > prevLockedCount) {
-          const newest = latestRows.find((r) => !!r.locked);
-          if (newest) {
-            playAlertTone(newest.locked.dir);
-            showToast(`🔒 New ${newest.locked.dir} signal locked on ${newest.symbol} (${newest.tf})`);
+      // Check every timeframe slot boundary so each TF locks strictly once per closed bar
+      if (state.isLive) {
+        Object.keys(TF_SECONDS).forEach(tf => {
+          const sec = TF_SECONDS[tf];
+          const slot = Math.floor(epochSec / sec);
+          if (state.lastAutoCloseSlot[tf] !== undefined && state.lastAutoCloseSlot[tf] !== slot) {
+            closeBarsForTimeframe(tf, false);
           }
-        }
-
-        renderAll();
-      }
-
-      function renderAll() {
-        renderHeaderSessions();
-        renderKpisAndCounts();
-        renderTable();
-        if (document.getElementById("scanModal").classList.contains("open")) {
-          renderScanModal(false);
-        }
-      }
-
-      function startFeedLoop() {
-        clearInterval(feedTimer);
-        if (!state.live) return;
-        feedTimer = setInterval(() => stepMarketTick(false), state.tickMs);
-      }
-
-      function bindEvents() {
-        document.querySelectorAll("#tfGroup .tf-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll("#tfGroup .tf-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            state.tf = btn.dataset.tf;
-            recomputeAllAnalysis(true);
-            renderAll();
-            showToast(`Switched to ${state.tf} (${TF_META[state.tf].expiry} expiry)`);
-          });
-        });
-
-        document.getElementById("soundAlertBtn").addEventListener("click", (e) => {
-          state.sound = !state.sound;
-          e.currentTarget.textContent = state.sound ? "🔔 Alerts: ON" : "🔕 Alerts: OFF";
-          e.currentTarget.classList.toggle("muted", !state.sound);
-          showToast(state.sound ? "Sound alerts enabled" : "Sound alerts muted");
-        });
-
-        document.getElementById("toggleFeedBtn").addEventListener("click", () => {
-          state.live = !state.live;
-          document.getElementById("feedBtnLabel").textContent = state.live ? "Live" : "Paused";
-          document.getElementById("feedPingWrap").style.display = state.live ? "inline-flex" : "none";
-          startFeedLoop();
-          showToast(state.live ? "Live feed resumed" : "Live feed paused");
-        });
-
-        document.getElementById("instantTickBtn").addEventListener("click", () => {
-          stepMarketTick(true);
-          playAlertTone("SYNC");
-          showToast(`Synced new ${state.tf} candles & refreshed scan`);
-        });
-
-        document.querySelectorAll("#filterGroup .filter-tab").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            document.querySelectorAll("#filterGroup .filter-tab").forEach((t) => t.classList.remove("active"));
-            tab.classList.add("active");
-            state.filter = tab.dataset.filter;
-            renderTable();
-          });
-        });
-
-        document.getElementById("kpiLockedCard").addEventListener("click", () => {
-          state.filter = "LOCKED_ONLY";
-          document.querySelectorAll("#filterGroup .filter-tab").forEach((t) => t.classList.toggle("active", t.dataset.filter === "LOCKED_ONLY"));
-          renderTable();
-          showToast("Showing Locked CALL / PUT signals");
-        });
-
-        document.getElementById("kpiContinuationCard").addEventListener("click", () => {
-          const bestCont = [...latestRows].sort((a, b) => b.roomPct - a.roomPct)[0];
-          if (bestCont) openScanModal(bestCont.symbol);
-        });
-
-        document.getElementById("kpiExpiryCard").addEventListener("click", () => {
-          const idx = TIMEFRAMES.indexOf(state.tf);
-          const nextTf = TIMEFRAMES[(idx + 1) % TIMEFRAMES.length];
-          const targetBtn = document.querySelector(`#tfGroup .tf-btn[data-tf="${nextTf}"]`);
-          if (targetBtn) targetBtn.click();
-        });
-
-        document.getElementById("kpiFlowCard").addEventListener("click", () => {
-          state.sort = "BUY_DESC";
-          document.getElementById("sortSelect").value = "BUY_DESC";
-          renderTable();
-          showToast("Sorted by CALL pressure");
-        });
-
-        document.getElementById("searchInput").addEventListener("input", (e) => {
-          state.search = e.target.value;
-          renderTable();
-        });
-
-        document.getElementById("sortSelect").addEventListener("change", (e) => {
-          state.sort = e.target.value;
-          renderTable();
-        });
-
-        document.getElementById("scannerTableBody").addEventListener("click", (e) => {
-          const scanBtn = e.target.closest("[data-scan-symbol]");
-          const tr = e.target.closest("tr[data-symbol]");
-          const symbol = scanBtn ? scanBtn.dataset.scanSymbol : tr ? tr.dataset.symbol : null;
-          if (symbol) openScanModal(symbol);
-        });
-
-        document.getElementById("closeScanModalBtn").addEventListener("click", () => {
-          document.getElementById("scanModal").classList.remove("open");
-        });
-        document.getElementById("scanModal").addEventListener("click", (e) => {
-          if (e.target.id === "scanModal") e.currentTarget.classList.remove("open");
-        });
-
-        // Touch-to-Scan & Lock Signal button inside modal
-        document.getElementById("modalRescanBtn").addEventListener("click", () => {
-          const pairObj = PAIRS_CONFIG.find((p) => p.symbol === state.selectedSymbol);
-          if (!pairObj) return;
-
-          // Advance a fresh candle on the selected pair & timeframe so touch-to-scan always reads fresh data
-          const scale = TF_META[state.tf].volScale;
-          const arr = state.candlesByTf[state.tf][pairObj.symbol];
-          const last = arr[arr.length - 1];
-          const impulse = (Math.random() - 0.47) * pairObj.step * 2.1 * scale;
-          const nextOpen = last.close;
-          const nextClose = Math.max(pairObj.step * 10, nextOpen + impulse);
-          const nextHigh = Math.max(nextOpen, nextClose) + Math.random() * pairObj.step * 0.75 * scale;
-          const nextLow = Math.max(pairObj.step * 5, Math.min(nextOpen, nextClose) - Math.random() * pairObj.step * 0.75 * scale);
-          arr.push({ open: nextOpen, high: nextHigh, low: nextLow, close: nextClose });
-          if (arr.length > 80) arr.shift();
-          pairObj.price = nextClose;
-
-          const key = `${state.tf}:${pairObj.symbol}`;
-          delete state.lockedSignals[key];
-
-          // Analyze with touch-to-scan lock enabled so tapping always produces a clear locked CALL/PUT signal
-          const freshRow = analyzePairOnTf(pairObj, state.tf, true, true);
-          latestRows = latestRows.map((r) => (r.symbol === pairObj.symbol ? freshRow : r));
-
-          renderKpisAndCounts();
-          renderTable();
-
-          const sigDir = freshRow.locked ? freshRow.locked.dir : freshRow.candidateDir;
-          const note = freshRow.locked && freshRow.locked.forced
-            ? `Scanned & Locked ${sigDir} on ${freshRow.symbol} (${freshRow.tf}) • Score ${freshRow.score}/100 (Soft-Filter Override)`
-            : `Scanned & Locked ${sigDir} on ${freshRow.symbol} (${freshRow.tf}) • Score ${freshRow.score}/100`;
-
-          renderScanModal(true, note);
-          playAlertTone(sigDir);
-          showToast(`⚡ ${freshRow.symbol} (${freshRow.tf}) → ${sigDir} 🔒 (Score ${freshRow.score})`);
-        });
-
-        document.getElementById("modalCopySignalBtn").addEventListener("click", () => {
-          const row = latestRows.find((r) => r.symbol === state.selectedSymbol);
-          if (!row) return;
-          const dir = row.locked ? row.locked.dir : row.candidateDir;
-          const text = `${row.symbol} (${row.tf}) | ${dir} | Expiry: ${TF_META[row.tf].expiry} | Room: ${row.roomPct}% | Score: ${row.score}/100`;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(() => {});
-          }
-          showToast(`Copied: ${row.symbol} ${dir} (${row.tf})`);
-        });
-
-        document.getElementById("modalLogTradeBtn").addEventListener("click", () => {
-          const row = latestRows.find((r) => r.symbol === state.selectedSymbol);
-          if (!row) return;
-          const dir = row.locked ? row.locked.dir : row.candidateDir;
-          state.journal.unshift({
-            symbol: row.symbol,
-            tf: row.tf,
-            dir,
-            price: formatPrice(row.price, row.digits),
-            expiry: TF_META[row.tf].expiry,
-            score: row.score,
-            result: "PENDING",
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-          });
-          renderKpisAndCounts();
-          showToast(`Logged ${row.symbol} ${dir} (${row.tf}) to Logs`);
-        });
-
-        document.getElementById("calcAmountInput").addEventListener("input", updateCalcOutputs);
-        document.getElementById("calcPayoutInput").addEventListener("input", updateCalcOutputs);
-
-        document.getElementById("openJournalBtn").addEventListener("click", () => {
-          renderJournalModal();
-          document.getElementById("journalModal").classList.add("open");
-        });
-        document.getElementById("closeJournalModalBtn").addEventListener("click", () => {
-          document.getElementById("journalModal").classList.remove("open");
-        });
-        document.getElementById("clearJournalBtn").addEventListener("click", () => {
-          state.journal = [];
-          renderJournalModal();
-          renderKpisAndCounts();
-          showToast("Cleared signal logs");
-        });
-        document.getElementById("journalModalBody").addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-journal-status]");
-          if (!btn) return;
-          const [idxStr, status] = btn.dataset.journalStatus.split(":");
-          const idx = parseInt(idxStr, 10);
-          if (state.journal[idx]) {
-            state.journal[idx].result = status;
-            renderJournalModal();
-          }
-        });
-
-        document.getElementById("openApiModalBtn").addEventListener("click", () => {
-          document.getElementById("minLockScoreInput").value = state.minLockScore;
-          document.getElementById("tickSpeedSelect").value = String(state.tickMs);
-          document.getElementById("apiModal").classList.add("open");
-        });
-        document.getElementById("closeApiModalBtn").addEventListener("click", () => {
-          document.getElementById("apiModal").classList.remove("open");
-        });
-        document.getElementById("unlockAllSignalsBtn").addEventListener("click", () => {
-          state.lockedSignals = {};
-          recomputeAllAnalysis(true);
-          renderAll();
-          showToast("Unlocked all signals & refreshed scan");
-        });
-        document.getElementById("saveEngineSettingsBtn").addEventListener("click", () => {
-          const scoreVal = parseInt(document.getElementById("minLockScoreInput").value, 10);
-          if (!Number.isNaN(scoreVal)) {
-            state.minLockScore = Math.min(90, Math.max(55, scoreVal));
-          }
-          state.tickMs = parseInt(document.getElementById("tickSpeedSelect").value, 10) || 2200;
-          startFeedLoop();
-          recomputeAllAnalysis(true);
-          renderAll();
-          document.getElementById("apiModal").classList.remove("open");
-          showToast(`Updated Lock Score (${state.minLockScore}) & Feed Speed`);
-        });
-
-        window.addEventListener("resize", () => {
-          if (document.getElementById("scanModal").classList.contains("open")) {
-            const row = latestRows.find((r) => r.symbol === state.selectedSymbol);
-            if (row) drawCandleChart(row);
-          }
+          state.lastAutoCloseSlot[tf] = slot;
         });
       }
+    }
 
-      initAllData();
-      bindEvents();
+    // EVENT LISTENERS
+    document.getElementById("tfGroup").addEventListener("click", e => {
+      const btn = e.target.closest(".tf-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.tf = btn.dataset.tf;
       renderAll();
-      startFeedLoop();
-      clockTimer = setInterval(renderHeaderSessions, 1000);
-    })();
+    });
+
+    document.getElementById("filterGroup").addEventListener("click", e => {
+      const tab = e.target.closest(".filter-tab");
+      if (!tab) return;
+      document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      state.filter = tab.dataset.filter;
+      renderTable(getFilteredSortedRows());
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderTable(getFilteredSortedRows());
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderTable(getFilteredSortedRows());
+    });
+
+    document.getElementById("pairsTableBody").addEventListener("click", e => {
+      const tr = e.target.closest("tr[data-symbol]");
+      if (!tr) return;
+      openScanModal(tr.dataset.symbol);
+    });
+
+    document.getElementById("kpiLockedCard").addEventListener("click", () => {
+      document.querySelectorAll(".filter-tab").forEach(t => t.classList.toggle("active", t.dataset.filter === "LOCKED_ONLY"));
+      state.filter = "LOCKED_ONLY";
+      renderTable(getFilteredSortedRows());
+    });
+
+    document.getElementById("kpiContinuationCard").addEventListener("click", () => {
+      const best = [...getRowsForCurrentTf()].sort((a, b) => b.sig.roomPct - a.sig.roomPct)[0];
+      if (best) openScanModal(best.cfg.symbol);
+    });
+
+    document.getElementById("kpiExpiryCard").addEventListener("click", () => {
+      const tfs = ["1M", "5M", "15M", "1H"];
+      const nextTf = tfs[(tfs.indexOf(state.tf) + 1) % tfs.length];
+      state.tf = nextTf;
+      document.querySelectorAll(".tf-btn").forEach(b => b.classList.toggle("active", b.dataset.tf === nextTf));
+      renderAll();
+    });
+
+    document.getElementById("soundAlertBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      const btn = document.getElementById("soundAlertBtn");
+      btn.textContent = state.soundOn ? "🔔 Alerts: ON" : "🔕 Alerts: OFF";
+      btn.classList.toggle("muted", !state.soundOn);
+    });
+
+    document.getElementById("toggleFeedBtn").addEventListener("click", () => {
+      state.isLive = !state.isLive;
+      document.getElementById("feedBtnLabel").textContent = state.isLive ? "Live" : "Paused";
+      document.getElementById("feedPingWrap").style.display = state.isLive ? "inline-flex" : "none";
+      showToast(state.isLive ? "Live tick feed resumed" : "Live tick feed paused");
+    });
+
+    document.getElementById("instantTickBtn").addEventListener("click", () => {
+      closeBarsForTimeframe(state.tf, true);
+    });
+
+    document.getElementById("closeScanModalBtn").addEventListener("click", closeScanModal);
+    document.getElementById("scanModal").addEventListener("click", e => {
+      if (e.target.id === "scanModal") closeScanModal();
+    });
+
+    document.getElementById("rescanPairBtn").addEventListener("click", () => {
+      if (!state.selectedSymbol) return;
+      closeBarsForTimeframe(state.tf, true);
+      updateScanModalContent(state.selectedSymbol);
+    });
+
+    document.getElementById("calcStake").addEventListener("input", recalcBinaryProfit);
+    document.getElementById("calcPayout").addEventListener("input", recalcBinaryProfit);
+    document.getElementById("logSignalBtn").addEventListener("click", logCurrentLockedSignal);
+
+    document.getElementById("openJournalBtn").addEventListener("click", () => {
+      renderJournal();
+      document.getElementById("journalModal").classList.add("open");
+    });
+    document.getElementById("closeJournalModalBtn").addEventListener("click", () => {
+      document.getElementById("journalModal").classList.remove("open");
+    });
+    document.getElementById("clearJournalBtn").addEventListener("click", () => {
+      state.journal = [];
+      document.getElementById("journalCountBadge").textContent = "(0)";
+      renderJournal();
+    });
+
+    document.getElementById("openApiModalBtn").addEventListener("click", () => {
+      document.getElementById("engineModal").classList.add("open");
+    });
+    document.getElementById("closeEngineModalBtn").addEventListener("click", () => {
+      document.getElementById("engineModal").classList.remove("open");
+    });
+
+    // BOOT
+    initMarketData();
+    renderAll();
+    updateClockAndSessions();
+    setInterval(tickDevelopingCandles, 1200);
+    setInterval(updateClockAndSessions, 1000);
   </script>
 </body>
 </html>
